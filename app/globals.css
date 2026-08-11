@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+  Dead Drop CTF — design tokens
+  Source of truth: Dead-Drop-CTF-Design-Doc.md §2
+*/
+
+:root {
+  /* Color */
+  --color-void: #070a08;
+  --color-signal-green: #4aff91;
+  --color-corruption-violet: #9b5cff;
+  --color-static-grey: #8fa398;
+  --color-signal-white: #e9fff2;
+  --color-alert-red: #ff4545;
+
+  /* Type scale — base 16px, ratio ~1.25 */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.875rem; /* 14 */
+  --text-base: 1rem; /* 16 */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.5625rem; /* 25 */
+  --text-2xl: 1.9375rem; /* 31 */
+  --text-3xl: 2.4375rem; /* 39 */
+  --text-4xl: 3.0625rem; /* 49 */
+  --text-5xl: 4rem; /* 64 */
+
+  /* Spacing scale */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+  --space-24: 6rem; /* 96 */
+
+  /* Shape */
+  --radius-control: 2px; /* buttons, inputs */
+  --radius-panel: 0px; /* terminal panels */
+
+  /* Fonts — swap in next/font/google (JetBrains Mono, Instrument Sans) once
+     you're building somewhere with access to Google Fonts. Kept as system
+     stacks here so the project builds anywhere, including offline. */
+  --font-display: "JetBrains Mono", ui-monospace, "Space Mono", Menlo, monospace;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+@theme inline {
+  --color-void: var(--color-void);
+  --color-signal-green: var(--color-signal-green);
+  --color-corruption-violet: var(--color-corruption-violet);
+  --color-static-grey: var(--color-static-grey);
+  --color-signal-white: var(--color-signal-white);
+  --color-alert-red: var(--color-alert-red);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-data: var(--font-data);
+
+  --radius-control: var(--radius-control);
+  --radius-panel: var(--radius-panel);
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-signal-white);
+  font-family: var(--font-body);
+}
+
+/* Design Doc §2 shape tokens: 2px radius on every button/input, applied
+   globally so it's not something each component has to remember to add. */
+input,
+textarea,
+select,
+button {
+  border-radius: var(--radius-control);
+}
+
+/* Visible keyboard focus ring everywhere, including /admin — §11 of the design doc */
+:focus-visible {
+  outline: 2px solid var(--color-signal-green);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion globally — individual components still opt out of
+   their specific animations too, but this is the belt-and-braces fallback. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
