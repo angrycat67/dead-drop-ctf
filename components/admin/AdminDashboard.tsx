@@ -27,15 +27,6 @@ interface Team {
   members: Member[];
 }
 
-interface SponsorInquiry {
-  id: string;
-  orgName: string;
-  contactName: string;
-  email: string;
-  message: string | null;
-  createdAt: string;
-}
-
 type StatusFilter = "ALL" | "PENDING_VERIFICATION" | "CONFIRMED" | "REJECTED";
 
 const FILTERS: StatusFilter[] = ["ALL", "PENDING_VERIFICATION", "CONFIRMED", "REJECTED"];
@@ -55,14 +46,12 @@ const FILTER_LABELS: Record<StatusFilter, string> = {
  */
 export function AdminDashboard({
   teams,
-  sponsorInquiries,
   counts,
   currentStatus,
   currentPage,
   totalPages,
 }: {
   teams: Team[];
-  sponsorInquiries: SponsorInquiry[];
   counts: Record<StatusFilter, number>;
   currentStatus: StatusFilter;
   currentPage: number;
@@ -144,34 +133,6 @@ export function AdminDashboard({
             ) : (
               <span className="text-static-grey/40">NEXT →</span>
             )}
-          </div>
-        )}
-      </section>
-
-      <section>
-        <h2 className="mb-4 font-[var(--font-display)] text-lg font-bold text-signal-white">
-          Sponsor inquiries ({sponsorInquiries.length})
-        </h2>
-        {sponsorInquiries.length === 0 ? (
-          <p className="text-sm text-static-grey">None yet.</p>
-        ) : (
-          <div className="space-y-3">
-            {sponsorInquiries.map((s) => (
-              <div key={s.id} className="border border-static-grey/30 p-4 text-sm">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-[var(--font-display)] font-bold text-signal-white">
-                    {s.orgName}
-                  </p>
-                  <p className="font-[var(--font-data)] text-xs text-static-grey">
-                    {new Date(s.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-                <p className="mt-1 text-static-grey">
-                  {s.contactName} · {s.email}
-                </p>
-                {s.message && <p className="mt-2 text-signal-white">{s.message}</p>}
-              </div>
-            ))}
           </div>
         )}
       </section>

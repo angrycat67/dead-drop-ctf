@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TeamStatus {
+  PENDING_VERIFICATION
+  CONFIRMED
+  REJECTED
+}
+
+model Team {
+  id                    String     @id @default(cuid())
+  name                  String
+  accessCode            String     @unique
+  status                TeamStatus @default(PENDING_VERIFICATION)
+  paymentScreenshotUrl  String?
+  rejectionReason       String?
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+  members               Member[]
+
+  @@index([status])
+}
+
+model Member {
+  id            String  @id @default(cuid())
+  teamId        String
+  name          String
+  college       String
+  collegeEmail  String
+  phone         String?
+  isCaptain     Boolean @default(false)
+  team          Team    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+model RateLimitAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}

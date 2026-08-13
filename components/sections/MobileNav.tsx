@@ -4,19 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
-const ANCHOR_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#details", label: "Details" },
-  { href: "#schedule", label: "Schedule" },
-  { href: "#prizes", label: "Prizes" },
+const NAV_LINKS = [
+  { href: "/", label: "./home" },
+  { href: "/#about", label: "./about" },
+  { href: "/register", label: "./register" },
+  { href: "/dashboard", label: "./dashboard" },
 ];
 
-/**
- * Mobile-only nav — the desktop links in NavBar are `hidden md:flex`, so
- * without this the Register/Sponsor CTAs were completely unreachable
- * below the md breakpoint. Design Doc §10 non-functional requirement:
- * mobile-first, most students register from their phones.
- */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
 
@@ -33,39 +27,18 @@ export function MobileNav() {
       </button>
 
       {open && (
-        <div className="absolute inset-x-0 top-full border-b border-static-grey/30 bg-void px-4 py-4">
+        <div className="absolute inset-x-0 top-full border-b border-static-grey/20 bg-[#1a1a1a] px-4 py-4">
           <nav className="flex flex-col gap-4 font-[var(--font-display)] text-sm">
-            {ANCHOR_LINKS.map((link) => (
-              <a
+            {NAV_LINKS.map((link) => (
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-static-grey hover:text-signal-green"
+                className="text-static-grey hover:text-signal-white"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <Link
-              href="/sponsor"
-              onClick={() => setOpen(false)}
-              className="text-static-grey hover:text-signal-green"
-            >
-              Sponsor
-            </Link>
-            <Link
-              href="/dashboard"
-              onClick={() => setOpen(false)}
-              className="text-static-grey hover:text-signal-green"
-            >
-              Check Status
-            </Link>
-            <Link
-              href="/register"
-              onClick={() => setOpen(false)}
-              className="border border-signal-green px-4 py-2 text-center text-signal-green"
-            >
-              Register →
-            </Link>
           </nav>
         </div>
       )}

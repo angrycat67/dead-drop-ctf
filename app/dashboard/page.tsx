@@ -72,7 +72,7 @@ export default function CheckStatusPage() {
             autoFocus
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder="e.g. a1B2c3D4e5F6g7H8i9J0k"
+            placeholder="e.g. DD-A1B2C3"
             className="w-full border border-signal-green/50 bg-transparent px-3 py-2 font-[var(--font-data)] text-signal-white placeholder:text-static-grey/40 focus:border-signal-green focus:outline-none"
           />
         </div>

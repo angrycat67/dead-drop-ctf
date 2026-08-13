@@ -20,8 +20,8 @@ export async function verifyAccessCode(code: string): Promise<VerifyCodeResult> 
     return { ok: false, error: `Too many attempts. Try again in ~${minutes}m.` };
   }
 
-  // nanoid(21) is exactly 21 characters. Fast path rejection.
-  if (code.length !== 21) {
+  // AIT-XXXXXX format is exactly 10 characters long. Fast path rejection.
+  if (code.length !== 10 || !code.toUpperCase().startsWith("DD-")) {
     return { ok: false, error: "Access code not found. Check for typos." };
   }
 

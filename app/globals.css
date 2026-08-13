@@ -44,7 +44,7 @@
      you're building somewhere with access to Google Fonts. Kept as system
      stacks here so the project builds anywhere, including offline. */
   --font-display: "JetBrains Mono", ui-monospace, "Space Mono", Menlo, monospace;
-  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "JetBrains Mono", ui-monospace, "Space Mono", Menlo, monospace;
   --font-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
 

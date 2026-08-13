@@ -1,6 +1,6 @@
 "use server";
 
-import { nanoid } from "nanoid";
+import { customAlphabet } from "nanoid";
 import { prisma } from "@/lib/prisma";
 import { uploadPaymentScreenshot, InvalidScreenshotError } from "@/lib/blob";
 import { registrationSchema } from "@/lib/validation/registration";
@@ -81,7 +81,9 @@ export async function submitRegistration(formData: FormData): Promise<Registrati
   }
 
   const { teamName, captain, members } = parsed.data;
-  const accessCode = nanoid(21);
+  // Generate AIT-XXXXXX format (excluding confusing characters like O, 0, I, 1)
+  const generateId = customAlphabet("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", 6);
+  const accessCode = `DD-${generateId()}`;
 
   try {
     await prisma.team.create({

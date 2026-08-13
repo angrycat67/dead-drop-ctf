@@ -40,7 +40,7 @@ export default async function AdminPage({ searchParams }: PageProps) {
 
   const where = status ? { status } : {};
 
-  const [teams, totalCount, statusCounts, sponsorInquiries] = await Promise.all([
+  const [teams, totalCount, statusCounts] = await Promise.all([
     prisma.team.findMany({
       where,
       include: { members: true },
@@ -50,10 +50,6 @@ export default async function AdminPage({ searchParams }: PageProps) {
     }),
     prisma.team.count({ where }),
     prisma.team.groupBy({ by: ["status"], _count: true }),
-    prisma.sponsorInquiry.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 50, // sponsor inquiries are rare — a simple cap, not full pagination
-    }),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
@@ -80,10 +76,6 @@ export default async function AdminPage({ searchParams }: PageProps) {
 
       <AdminDashboard
         teams={teams.map((t) => ({ ...t, createdAt: t.createdAt.toISOString() }))}
-        sponsorInquiries={sponsorInquiries.map((s) => ({
-          ...s,
-          createdAt: s.createdAt.toISOString(),
-        }))}
         counts={counts}
         currentStatus={status ?? "ALL"}
         currentPage={page}
