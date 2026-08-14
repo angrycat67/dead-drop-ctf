@@ -5,8 +5,8 @@ import { MobileNav } from "@/components/sections/MobileNav";
 const NAV_LINKS = [
   { href: "/", label: "./home" },
   { href: "/#about", label: "./about" },
-  { href: "/register", label: "./register" },
   { href: "/dashboard", label: "./dashboard" },
+  { href: "/register", label: "./register" },
 ];
 
 export function NavBar() {
@@ -33,7 +33,11 @@ export function NavBar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-static-grey transition-colors hover:text-signal-white"
+              className={
+                link.href === "/register"
+                  ? "border border-corruption-violet bg-corruption-violet px-4 py-2 text-void transition-colors hover:bg-transparent hover:text-corruption-violet"
+                  : "text-static-grey transition-colors hover:text-signal-white"
+              }
             >
               {link.label}
             </Link>

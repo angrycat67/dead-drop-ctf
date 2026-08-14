@@ -45,7 +45,7 @@ export function RegisterWizard() {
     defaultValues: {
       teamName: "",
       captain: { name: "", college: "", collegeEmail: "", phone: "" },
-      members: [],
+      members: [EMPTY_MEMBER], // Start with 1 member (minimum 2 total including captain)
     },
     mode: "onBlur",
   });
@@ -251,7 +251,7 @@ export function RegisterWizard() {
             Team members
           </h1>
           <p className="text-sm text-static-grey">
-            Optional — solo teams can skip this. Up to 2 more people (3 total including captain).
+            At least 1 additional member required (2-3 people total including captain). No solo teams.
           </p>
 
           {fields.map((field, index) => (
@@ -260,13 +260,15 @@ export function RegisterWizard() {
                 <span className="font-[var(--font-data)] text-xs text-static-grey">
                   MEMBER {index + 2}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => remove(index)}
-                  className="text-xs text-corruption-violet hover:underline"
-                >
-                  Remove
-                </button>
+                {fields.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => remove(index)}
+                    className="text-xs text-corruption-violet hover:underline"
+                  >
+                    Remove
+                  </button>
+                )}
               </div>
               <div>
                 <label className={labelClass}>Name</label>

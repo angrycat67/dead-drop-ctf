@@ -7,8 +7,8 @@ import { Menu, X } from "lucide-react";
 const NAV_LINKS = [
   { href: "/", label: "./home" },
   { href: "/#about", label: "./about" },
-  { href: "/register", label: "./register" },
   { href: "/dashboard", label: "./dashboard" },
+  { href: "/register", label: "./register" },
 ];
 
 export function MobileNav() {
@@ -34,7 +34,11 @@ export function MobileNav() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-static-grey hover:text-signal-white"
+                className={
+                  link.href === "/register"
+                    ? "border border-corruption-violet bg-corruption-violet px-4 py-2 text-void transition-colors hover:bg-transparent hover:text-corruption-violet"
+                    : "text-static-grey hover:text-signal-white px-4"
+                }
               >
                 {link.label}
               </Link>

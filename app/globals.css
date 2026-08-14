@@ -1,18 +1,33 @@
 @import "tailwindcss";
-
 /*
   Dead Drop CTF — design tokens
   Source of truth: Dead-Drop-CTF-Design-Doc.md §2
 */
 
 :root {
-  /* Color */
-  --color-void: #070a08;
-  --color-signal-green: #4aff91;
-  --color-corruption-violet: #9b5cff;
-  --color-static-grey: #8fa398;
-  --color-signal-white: #e9fff2;
-  --color-alert-red: #ff4545;
+  /* Professional OKLCH Color Grading */
+  --bg-dark: oklch(0.1 0.09 151);
+  --bg: oklch(0.15 0.09 151);
+  --bg-light: oklch(0.2 0.09 151);
+  --text: oklch(0.96 0.1 151);
+  --text-muted: oklch(67.474% 0.20113 145.745);
+  --highlight: oklch(0.5 0.18 151);
+  --border: oklch(0.4 0.18 151);
+  --border-muted: oklch(0.3 0.18 151);
+  --primary: oklch(0.76 0.18 151);
+  --secondary: oklch(65.848% 0.16787 30.017);
+  --danger: oklch(0.7 0.18 30);
+  --warning: oklch(0.7 0.18 100);
+  --success: oklch(0.7 0.18 160);
+  --info: oklch(0.7 0.18 260);
+
+  /* Legacy color mappings (for backward compatibility during transition) */
+  --color-void: var(--bg-dark);
+  --color-signal-green: var(--primary);
+  --color-corruption-violet: var(--secondary);
+  --color-static-grey: var(--text-muted);
+  --color-signal-white: var(--text);
+  --color-alert-red: var(--secondary);
 
   /* Type scale — base 16px, ratio ~1.25 */
   --text-xs: 0.75rem; /* 12 */
@@ -48,20 +63,30 @@
   --font-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
 
-@theme inline {
-  --color-void: var(--color-void);
-  --color-signal-green: var(--color-signal-green);
-  --color-corruption-violet: var(--color-corruption-violet);
-  --color-static-grey: var(--color-static-grey);
-  --color-signal-white: var(--color-signal-white);
-  --color-alert-red: var(--color-alert-red);
+@theme {
+  /* Tailwind v4 color tokens */
+  --color-bg-dark: oklch(0.1 0.09 151);
+  --color-bg: oklch(0.15 0.09 151);
+  --color-bg-light: oklch(0.2 0.09 151);
+  --color-text: oklch(0.96 0.1 151);
+  --color-text-muted: oklch(67.474% 0.20113 145.745);
+  --color-highlight: oklch(0.5 0.18 151);
+  --color-border: oklch(0.4 0.18 151);
+  --color-border-muted: oklch(0.3 0.18 151);
+  --color-primary: oklch(0.76 0.18 151);
+  --color-secondary: oklch(65.848% 0.16787 30.017);
+  --color-danger: oklch(0.7 0.18 30);
+  --color-warning: oklch(0.7 0.18 100);
+  --color-success: oklch(0.7 0.18 160);
+  --color-info: oklch(0.7 0.18 260);
 
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-data: var(--font-data);
-
-  --radius-control: var(--radius-control);
-  --radius-panel: var(--radius-panel);
+  /* Legacy color tokens (mapped to new system) */
+  --color-void: oklch(0.1 0.09 151);
+  --color-signal-green: oklch(0.76 0.18 151);
+  --color-corruption-violet: oklch(65.848% 0.16787 30.017);
+  --color-static-grey: oklch(67.474% 0.20113 145.745);
+  --color-signal-white: oklch(0.96 0.1 151);
+  --color-alert-red: oklch(0.7 0.18 30);
 }
 
 body {

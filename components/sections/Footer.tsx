@@ -69,7 +69,7 @@ export function Footer() {
                     href={item.href}
                     className="group flex items-center gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white"
                   >
-                    <span className="text-alert-red">▸</span>
+                    <span className="text-alert-red">&gt;</span>
                     {item.label}
                   </Link>
                 </li>
@@ -103,15 +103,6 @@ export function Footer() {
                   abhayemmanuel05@gmail.com
                 </a>
               </li>
-              <li>
-                <a
-                  href="mailto:abhayemmanuel05@gmail.com"
-                  className="flex items-center gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white"
-                >
-                  <span className="text-alert-red">▸</span>
-                  Sponsor DeadDrop
-                </a>
-              </li>
             </ul>
           </div>
         </div>
@@ -123,6 +114,12 @@ export function Footer() {
           <p className="font-[var(--font-data)] text-xs text-static-grey/60">
             © 2026 Dead Drop CTF · The Big O, Acharya Institute of Technology
           </p>
+          <a
+            href="mailto:abhayemmanuel05@gmail.com" target="_blank"
+            className="font-[var(--font-data)] text-xs text-corruption-violet/90 underline transition-colors hover:text-corruption-violet"
+          >
+            Sponsor DeadDrop CTF
+          </a>
         </div>
       </div>
     </footer>

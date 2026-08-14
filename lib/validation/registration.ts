@@ -29,8 +29,11 @@ const captainSchema = z.object({
 export const registrationDetailsSchema = z.object({
   teamName: z.string().trim().min(1, "Team name is required").max(60),
   captain: captainSchema,
-  // Solo team = zero additional members. Cap at 2 so team size tops out at 3.
-  members: z.array(memberSchema).max(2, "A team is at most 3 people including the captain"),
+  // Minimum 2 members total (captain + 1), maximum 3 (captain + 2). No solo teams.
+  members: z
+    .array(memberSchema)
+    .min(1, "At least 2 members required (captain + 1 member)")
+    .max(2, "A team is at most 3 people including the captain"),
 });
 
 export const registrationSchema = registrationDetailsSchema.extend({

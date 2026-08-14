@@ -3,6 +3,7 @@ import type { TeamStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { LogoutButton } from "@/components/admin/LogoutButton";
+import { StaticBackground } from "@/components/ui/StaticBackground";
 
 // middleware.ts already gates every request to this route — this page
 // assumes it only ever renders for an authenticated admin.
@@ -61,26 +62,29 @@ export default async function AdminPage({ searchParams }: PageProps) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <p className="font-[var(--font-display)] text-sm text-signal-green">
-            DEAD DROP CTF — ADMIN
-          </p>
-          <h1 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-signal-white">
-            {counts.ALL} teams registered
-          </h1>
+    <>
+      <StaticBackground />
+      <div className="relative mx-auto max-w-6xl px-4 py-10">
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <p className="font-[var(--font-display)] text-sm text-signal-green">
+              DEAD DROP CTF — ADMIN
+            </p>
+            <h1 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-signal-white">
+              {counts.ALL} teams registered
+            </h1>
+          </div>
+          <LogoutButton />
         </div>
-        <LogoutButton />
-      </div>
 
-      <AdminDashboard
-        teams={teams.map((t) => ({ ...t, createdAt: t.createdAt.toISOString() }))}
-        counts={counts}
-        currentStatus={status ?? "ALL"}
-        currentPage={page}
-        totalPages={totalPages}
-      />
-    </div>
+        <AdminDashboard
+          teams={teams.map((t) => ({ ...t, createdAt: t.createdAt.toISOString() }))}
+          counts={counts}
+          currentStatus={status ?? "ALL"}
+          currentPage={page}
+          totalPages={totalPages}
+        />
+      </div>
+    </>
   );
 }
