@@ -22,8 +22,14 @@ interface PageProps {
 export default async function DashboardPage({ params }: PageProps) {
   const { teamCode } = await params;
 
-  const team = await prisma.team.findUnique({
-    where: { accessCode: teamCode },
+  // Try to find the team with case-insensitive matching
+  const team = await prisma.team.findFirst({
+    where: {
+      OR: [
+        { accessCode: teamCode },
+        { accessCode: teamCode.toUpperCase() },
+      ]
+    },
     include: { members: true },
   });
 

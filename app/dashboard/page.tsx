@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { EncryptedText } from "@/components/ui/EncryptedText";
-import { StaticBackground } from "@/components/ui/StaticBackground";
 
 import { verifyAccessCode } from "./actions";
 
@@ -21,25 +20,24 @@ export default function CheckStatusPage() {
       setError("Enter your team access code.");
       return;
     }
-    
+
     setSubmitting(true);
     setError(null);
-    
+
     const result = await verifyAccessCode(trimmed);
-    
+
     if (!result.ok) {
       setError(result.error!);
       setSubmitting(false);
       return;
     }
-    
+
+    // Use the trimmed code as entered, since verifyAccessCode already handles case variations
     router.push(`/dashboard/${trimmed}`);
   };
 
   return (
-    <>
-      <StaticBackground />
-      <div className="relative mx-auto flex min-h-[70vh] max-w-xl flex-col items-start justify-center px-4">
+    <div className="relative mx-auto flex min-h-[70vh] max-w-xl flex-col items-start justify-center px-4">
         <EncryptedText
           as="p"
           text="> SECURE CHANNEL LOOKUP"
@@ -55,8 +53,7 @@ export default function CheckStatusPage() {
           duration={800}
         />
         <p className="mt-4 text-static-grey">
-          Enter the access code you received after registering. It&apos;s the last
-          part of the link you were told to save.
+          Enter the access code you received after registering.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-8 w-full space-y-4">
@@ -99,8 +96,10 @@ export default function CheckStatusPage() {
               ← back to signal
             </Link>
           </div>
+          <p className="mt-6 text-xs text-static-grey">
+            Lost the code? Contact organizers directly.
+          </p>
         </form>
       </div>
-    </>
   );
 }

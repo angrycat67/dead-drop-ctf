@@ -14,9 +14,9 @@ const MAX_EMAIL = 254; // RFC 5321 practical limit
 
 const memberSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(MAX_NAME),
-  college: z.string().trim().min(1, "College is required").max(MAX_COLLEGE),
+  college: z.string().trim().max(MAX_COLLEGE).optional().default(""),
   collegeEmail: z.string().trim().email("Enter a valid college email").max(MAX_EMAIL),
-  phone: z.union([indiaPhone, z.literal("")]).optional(),
+  phone: indiaPhone,
 });
 
 const captainSchema = z.object({
@@ -52,5 +52,5 @@ export type RegistrationInput = z.infer<typeof registrationSchema>;
 // server-side in app/register/actions.ts (never trust the client — see
 // lib/security/fileSignature.ts for the server-side check, which verifies
 // actual file bytes, not just this declared MIME type).
-export const MAX_SCREENSHOT_BYTES = 5 * 1024 * 1024; // 5MB
+export const MAX_SCREENSHOT_BYTES = 2 * 1024 * 1024; // 5MB
 export const ACCEPTED_SCREENSHOT_TYPES = ["image/jpeg", "image/png", "image/webp"];

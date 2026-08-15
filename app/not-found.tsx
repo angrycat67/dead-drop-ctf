@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { EncryptedText } from "@/components/ui/EncryptedText";
-import { StaticBackground } from "@/components/ui/StaticBackground";
 
 // Design Doc §6: "SIGNAL LOST" / "THIS FREQUENCY DOESN'T EXIST" — one of the
 // 4 sanctioned EncryptedText placements. Keep it short, a 404 is a dead end.
 export default function NotFound() {
   return (
-    <>
-      <StaticBackground />
-      <div className="relative mx-auto flex min-h-[70vh] max-w-xl flex-col items-start justify-center px-4">
+    <div className="relative mx-auto flex min-h-[70vh] max-w-xl flex-col items-start justify-center px-4">
         <EncryptedText
           as="p"
           text="> SIGNAL LOST"
@@ -33,6 +30,5 @@ export default function NotFound() {
           ← BACK TO SIGNAL
         </Link>
       </div>
-    </>
   );
 }

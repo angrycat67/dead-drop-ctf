@@ -30,6 +30,7 @@ export function MemberEditor({ teamId, members }: { teamId: string; members: Mem
 
 function MemberRow({ member }: { member: Member }) {
   const [editing, setEditing] = useState(false);
+  const [showRemoveConfirm, setShowRemoveConfirm] = useState(false);
   const [form, setForm] = useState<MemberEditInput>({
     name: member.name,
     college: member.college,
@@ -49,6 +50,31 @@ function MemberRow({ member }: { member: Member }) {
             {member.college} · {member.collegeEmail} {member.phone && `· ${member.phone}`}
           </span>
           {error && <span className="block text-xs text-corruption-violet">{error}</span>}
+          {showRemoveConfirm && (
+            <div className="mt-2 flex items-center gap-2 border-t border-corruption-violet/30 pt-2">
+              <span className="text-xs text-corruption-violet">Remove this member?</span>
+              <button
+                disabled={isPending}
+                onClick={() =>
+                  startTransition(async () => {
+                    setError(null);
+                    const result = await removeMember(member.id, member.isCaptain);
+                    if (!result.ok) setError(result.error ?? "Failed");
+                    else setShowRemoveConfirm(false);
+                  })
+                }
+                className="font-[var(--font-data)] text-xs text-corruption-violet hover:underline disabled:opacity-40"
+              >
+                YES
+              </button>
+              <button
+                onClick={() => setShowRemoveConfirm(false)}
+                className="font-[var(--font-data)] text-xs text-static-grey hover:text-signal-white"
+              >
+                NO
+              </button>
+            </div>
+          )}
         </div>
         <div className="flex shrink-0 gap-2">
           <button
@@ -60,13 +86,7 @@ function MemberRow({ member }: { member: Member }) {
           {!member.isCaptain && (
             <button
               disabled={isPending}
-              onClick={() =>
-                startTransition(async () => {
-                  setError(null);
-                  const result = await removeMember(member.id, member.isCaptain);
-                  if (!result.ok) setError(result.error ?? "Failed");
-                })
-              }
+              onClick={() => setShowRemoveConfirm(true)}
               className="font-[var(--font-data)] text-xs text-corruption-violet hover:underline disabled:opacity-40"
             >
               REMOVE

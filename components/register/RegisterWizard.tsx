@@ -65,7 +65,7 @@ export function RegisterWizard() {
     // whole form — so a typo in step 1 doesn't block navigating there from
     // step 2's error state.
     const fieldsToValidate: (keyof RegistrationDetailsInput | `members.${number}.${string}`)[] =
-      step === 0 ? ["teamName", "captain"] : [];
+      step === 0 ? ["teamName", "captain"] : step === 1 ? ["members"] : [];
     const valid = fieldsToValidate.length ? await trigger(fieldsToValidate as never) : true;
     if (valid) setStep((s) => s + 1);
   };
@@ -74,25 +74,28 @@ export function RegisterWizard() {
 
   const handleScreenshotChange = (file: File | null) => {
     setScreenshotError(null);
+    setScreenshot(null);
+
     // Revoke the previous preview URL before replacing it — object URLs
     // aren't garbage-collected automatically.
-    if (screenshotPreviewUrl) URL.revokeObjectURL(screenshotPreviewUrl);
+    if (screenshotPreviewUrl) {
+      URL.revokeObjectURL(screenshotPreviewUrl);
+      setScreenshotPreviewUrl(null);
+    }
 
     if (!file) {
-      setScreenshot(null);
-      setScreenshotPreviewUrl(null);
       return;
     }
     if (!ACCEPTED_SCREENSHOT_TYPES.includes(file.type)) {
       setScreenshotError("Upload a JPG, PNG, or WebP image.");
-      setScreenshotPreviewUrl(null);
       return;
     }
     if (file.size > MAX_SCREENSHOT_BYTES) {
-      setScreenshotError("File's too large — 5MB max.");
-      setScreenshotPreviewUrl(null);
+      setScreenshotError("File's too large — 2MB max.");
       return;
     }
+
+    // Only set state if file passed all validations
     setScreenshot(file);
     setScreenshotPreviewUrl(URL.createObjectURL(file));
   };
@@ -144,11 +147,10 @@ export function RegisterWizard() {
           &gt; REGISTRATION RECEIVED
         </p>
         <h1 className="mt-2 font-[var(--font-display)] text-3xl font-bold text-signal-white">
-          Save this link — it&apos;s the only way to check your status
+          Save this code — it&apos;s the only way to check your status
         </h1>
         <p className="mt-4 text-static-grey">
-          We don&apos;t send this by email. Bookmark it, screenshot it, or copy it somewhere safe
-          right now.
+          Write it down, screenshot it, or copy it somewhere safe right now. You can check your team's status on the dashboard page.
         </p>
         <div className="mt-6 border border-signal-green p-4">
           <p className="break-all font-[var(--font-data)] text-signal-green">{dashboardPath}</p>
@@ -163,7 +165,7 @@ export function RegisterWizard() {
           </a>
         </div>
         <p className="mt-6 text-xs text-static-grey">
-          Lost this link later? Contact the organizer directly — see the footer.
+          Lost this link later? Contact us directly.
         </p>
       </div>
     );
@@ -251,7 +253,7 @@ export function RegisterWizard() {
             Team members
           </h1>
           <p className="text-sm text-static-grey">
-            At least 1 additional member required (2-3 people total including captain). No solo teams.
+            At least 1 additional member required (2-3 people total including captain).
           </p>
 
           {fields.map((field, index) => (
@@ -278,7 +280,7 @@ export function RegisterWizard() {
                 )}
               </div>
               <div>
-                <label className={labelClass}>College</label>
+                <label className={labelClass}>College (optional — blank means same as captain)</label>
                 <input className={inputClass} {...register(`members.${index}.college`)} />
                 {errors.members?.[index]?.college && (
                   <p className={errorClass}>{errors.members[index]?.college?.message}</p>
@@ -296,8 +298,11 @@ export function RegisterWizard() {
                 )}
               </div>
               <div>
-                <label className={labelClass}>Phone (optional)</label>
+                <label className={labelClass}>Phone (required)</label>
                 <input className={inputClass} {...register(`members.${index}.phone`)} />
+                {errors.members?.[index]?.phone && (
+                  <p className={errorClass}>{errors.members[index]?.phone?.message}</p>
+                )}
               </div>
             </div>
           ))}
@@ -359,14 +364,6 @@ export function RegisterWizard() {
             {screenshotError && <p className={errorClass}>{screenshotError}</p>}
             {screenshot && !screenshotError && (
               <p className="mt-1 text-xs text-signal-green">✓ {screenshot.name} selected</p>
-            )}
-            {screenshotPreviewUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={screenshotPreviewUrl}
-                alt="Payment screenshot preview"
-                className="mt-3 max-h-40 border border-static-grey/40"
-              />
             )}
           </div>
 

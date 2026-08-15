@@ -35,7 +35,7 @@ export function NavBar() {
               href={link.href}
               className={
                 link.href === "/register"
-                  ? "border border-corruption-violet bg-corruption-violet px-4 py-2 text-void transition-colors hover:bg-transparent hover:text-corruption-violet"
+                  ? "border border-corruption-violet bg-corruption-violet px-4 py-2 text-void font-semibold transition-colors hover:bg-transparent hover:text-corruption-violet"
                   : "text-static-grey transition-colors hover:text-signal-white"
               }
             >

@@ -116,7 +116,7 @@ export function Footer() {
           </p>
           <a
             href="mailto:abhayemmanuel05@gmail.com" target="_blank"
-            className="font-[var(--font-data)] text-xs text-corruption-violet/90 underline transition-colors hover:text-corruption-violet"
+            className="font-[var(--font-data)] text-xs text-corruption-violet/90 border-b border-dotted transition-colors hover:text-corruption-violet"
           >
             Sponsor DeadDrop CTF
           </a>

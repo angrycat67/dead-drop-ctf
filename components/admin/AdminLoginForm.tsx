@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { EncryptedText } from "@/components/ui/EncryptedText";
-import { StaticBackground } from "@/components/ui/StaticBackground";
 import { adminLogin } from "@/app/admin/login/actions";
 
 /**
@@ -45,9 +44,7 @@ export function AdminLoginForm() {
   };
 
   return (
-    <>
-      <StaticBackground heavy />
-      <div className="relative mx-auto flex min-h-[70vh] max-w-xl flex-col items-start justify-center px-4">
+    <div className="relative mx-auto flex min-h-[70vh] max-w-xl flex-col items-start justify-center px-4">
         <EncryptedText
           as="p"
           text="> EXTERNAL USER PROTOCOL INITIATED"
@@ -103,6 +100,5 @@ export function AdminLoginForm() {
           </div>
         </form>
       </div>
-    </>
   );
 }

@@ -14,20 +14,27 @@ const WINDOW_MS = 2 * 60 * 1000;
 export async function verifyAccessCode(code: string): Promise<VerifyCodeResult> {
   const ip = await getClientIp();
   const rateLimit = await checkRateLimit(`check-status:${ip}`, MAX_ATTEMPTS, WINDOW_MS);
-  
+
   if (!rateLimit.allowed) {
     const minutes = Math.ceil((rateLimit.retryAfterSeconds ?? 0) / 60);
     return { ok: false, error: `Too many attempts. Try again in ~${minutes}m.` };
   }
 
-  // AIT-XXXXXX format is exactly 10 characters long. Fast path rejection.
-  if (code.length !== 10 || !code.toUpperCase().startsWith("DD-")) {
+  const normalizedCode = code.trim().toUpperCase();
+
+  // DD-XXXXXX format is exactly 9 characters long (DD- + 6 chars). Fast path rejection.
+  if (normalizedCode.length !== 9 || !normalizedCode.startsWith("DD-")) {
     return { ok: false, error: "Access code not found. Check for typos." };
   }
 
-  // count() is the cheapest possible query since it doesn't return data
+  const trimmedCode = code.trim();
   const count = await prisma.team.count({
-    where: { accessCode: code },
+    where: {
+      OR: [
+        { accessCode: normalizedCode },
+        { accessCode: trimmedCode },
+      ]
+    },
   });
 
   if (count === 0) {
