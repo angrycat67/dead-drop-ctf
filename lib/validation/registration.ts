@@ -14,7 +14,7 @@ const MAX_EMAIL = 254; // RFC 5321 practical limit
 
 const memberSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(MAX_NAME),
-  college: z.string().trim().max(MAX_COLLEGE).optional().default(""),
+  college: z.string().trim().max(MAX_COLLEGE),
   collegeEmail: z.string().trim().email("Enter a valid college email").max(MAX_EMAIL),
   phone: indiaPhone,
 });
