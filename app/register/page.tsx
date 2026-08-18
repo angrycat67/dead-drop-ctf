@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { RegisterWizard } from "@/components/register/RegisterWizard";
+import { NavBar } from "@/components/sections/NavBar";
+import { Footer } from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
   title: "Register — Dead Drop CTF",
@@ -7,5 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function RegisterPage() {
-  return <RegisterWizard />;
+  return (
+    <>
+      <NavBar />
+      <RegisterWizard />
+      <Footer />
+    </>
+  );
 }
