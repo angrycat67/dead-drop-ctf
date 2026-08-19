@@ -8,14 +8,30 @@ import "./globals.css";
 // globals.css; loading the real fonts is a drop-in swap, not a redesign.
 
 export const metadata: Metadata = {
-  title: "Dead Drop CTF — 2 Nov 2026, Acharya Campus",
+  title: {
+    default: "Dead Drop CTF - Acharya Institute of Technology",
+    template: "%s | Dead Drop CTF",
+  },
   description:
-    "Dead Drop CTF — an intercollege, jeopardy-style CTF hosted by The Big O at Acharya campus. 10-12 hours across 7 domains.",
+    "Dead Drop CTF - An intercollege, jeopardy-style CTF hosted by The Big O at Acharya Institute of Technology as part of Tech Habba 2026.",
+  openGraph: {
+    title: "Dead Drop CTF - Acharya Institute of Technology",
+    description:
+      "An intercollege, jeopardy-style CTF hosted by The Big O at Acharya Institute of Technology as part of Tech Habba 2026.",
+    type: "website",
+    siteName: "Dead Drop CTF",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dead Drop CTF - Acharya Institute of Technology",
+    description:
+      "An intercollege, jeopardy-style CTF hosted by The Big O at Acharya Institute of Technology as part of Tech Habba 2026.",
+  },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased scroll-smooth">
+    <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

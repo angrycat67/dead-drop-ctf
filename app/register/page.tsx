@@ -4,8 +4,9 @@ import { NavBar } from "@/components/sections/NavBar";
 import { Footer } from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
-  title: "Register — Dead Drop CTF",
-  description: "Register your team for Dead Drop CTF — 2 Nov 2026, Acharya campus. Teams of 2-3 members.",
+  title: "Register",
+  description:
+    "Register your team for Dead Drop CTF at Acharya Institute of Technology. Teams of 2-3 members.",
 };
 
 export default function RegisterPage() {
