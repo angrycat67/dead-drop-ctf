@@ -52,5 +52,5 @@ export type RegistrationInput = z.infer<typeof registrationSchema>;
 // server-side in app/register/actions.ts (never trust the client — see
 // lib/security/fileSignature.ts for the server-side check, which verifies
 // actual file bytes, not just this declared MIME type).
-export const MAX_SCREENSHOT_BYTES = 2 * 1024 * 1024; // 5MB
+export const MAX_SCREENSHOT_BYTES = 2 * 1024 * 1024; // 2MB
 export const ACCEPTED_SCREENSHOT_TYPES = ["image/jpeg", "image/png", "image/webp"];

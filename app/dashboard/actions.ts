@@ -9,7 +9,7 @@ export interface VerifyCodeResult {
 }
 
 const MAX_ATTEMPTS = 10;
-const WINDOW_MS = 2 * 60 * 1000;
+const WINDOW_MS = 3 * 60 * 1000;
 
 export async function verifyAccessCode(code: string): Promise<VerifyCodeResult> {
   const ip = await getClientIp();

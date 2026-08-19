@@ -17,7 +17,7 @@ export interface AdminLoginResult {
 // much weaker guarantee than it sounds like, especially for a short
 // human-chosen password.
 const MAX_ATTEMPTS = 5;
-const WINDOW_MS = 2 * 60 * 1000;
+const WINDOW_MS = 3 * 60 * 1000;
 
 export async function adminLogin(formData: FormData): Promise<AdminLoginResult> {
   const ip = await getClientIp();

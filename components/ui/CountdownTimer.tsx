@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 interface CountdownTimerProps {
-  /** ISO date string — reads from NEXT_PUBLIC_EVENT_DATE by default. */
-  targetDate: string;
+  /** ISO date string or null if TBA */
+  targetDate?: string | null;
 }
 
 interface TimeLeft {
@@ -15,7 +15,11 @@ interface TimeLeft {
 }
 
 function getTimeLeft(targetDate: string): TimeLeft {
-  const diff = Math.max(0, new Date(targetDate).getTime() - Date.now());
+  const targetTime = new Date(targetDate).getTime();
+  if (isNaN(targetTime)) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+  const diff = Math.max(0, targetTime - Date.now());
   const seconds = Math.floor(diff / 1000);
   return {
     days: Math.floor(seconds / 86400),
@@ -42,10 +46,8 @@ export function CountdownTimer({ targetDate }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
+    if (!targetDate) return;
     const tick = () => setTimeLeft(getTimeLeft(targetDate));
-    // Deferred rather than called directly in the effect body — satisfies
-    // react-hooks/set-state-in-effect (setState belongs inside a callback,
-    // not the effect body itself) while still updating on the next tick.
     const initial = setTimeout(tick, 0);
     const interval = setInterval(tick, 1000);
     return () => {

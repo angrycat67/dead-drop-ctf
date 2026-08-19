@@ -1,0 +1,44 @@
+import { TerminalWindow } from "@/components/ui/TerminalWindow";
+import { EVENT_CONFIG } from "@/lib/config/event";
+
+export function EventConfig() {
+  const rows = [
+    { label: "format", value: EVENT_CONFIG.format },
+    {
+      label: "date",
+      value: EVENT_CONFIG.date.isTBA ? "TBA" : EVENT_CONFIG.date.displayText,
+    },
+    {
+      label: "runtime",
+      value: EVENT_CONFIG.runtime.isTBA ? "TBA" : EVENT_CONFIG.runtime.displayText,
+    },
+    { label: "venue", value: EVENT_CONFIG.venue.fullLocation },
+    { label: "team_size", value: EVENT_CONFIG.teamSize },
+    { label: "access", value: EVENT_CONFIG.access },
+    {
+      label: "status",
+      value: EVENT_CONFIG.status,
+      color: "text-corruption-violet/80 font-semibold",
+    },
+  ];
+
+  return (
+    <TerminalWindow title="$ cat ./schedule.txt" maxWidth="2xl">
+      <div className="space-y-4 font-[var(--font-data)] text-sm">
+        {rows.map((row) => (
+          <div key={row.label} className="flex items-baseline gap-3">
+            <span className="shrink-0 text-static-grey/80">{row.label}</span>
+            <span className="grow border-b border-dotted border-static-grey/30 mb-1" />
+            <span
+              className={`shrink-0 text-right ${
+                row.color ?? "text-signal-white"
+              }`}
+            >
+              {row.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </TerminalWindow>
+  );
+}

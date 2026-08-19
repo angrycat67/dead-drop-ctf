@@ -13,7 +13,7 @@ interface Member {
 }
 
 const fieldClass =
-  "w-full border border-static-grey/40 bg-transparent px-2 py-1 text-xs text-signal-white focus:border-signal-green";
+  "w-full border border-static-grey/30 bg-[#050505] px-2.5 py-1.5 font-[var(--font-data)] text-xs text-signal-white focus:border-signal-green focus:outline-none transition-colors";
 
 const EMPTY: MemberEditInput = { name: "", college: "", collegeEmail: "", phone: "" };
 
@@ -42,17 +42,19 @@ function MemberRow({ member }: { member: Member }) {
 
   if (!editing) {
     return (
-      <div className="flex items-start justify-between gap-2 border border-static-grey/20 p-2">
-        <div className="text-sm">
-          <span className="text-signal-white">{member.name}</span>{" "}
-          {member.isCaptain && <span className="text-signal-green">(captain)</span>}
-          <span className="block text-xs text-static-grey">
+      <div className="flex items-start justify-between gap-2 border border-static-grey/20 bg-[#050505] p-3 font-[var(--font-data)]">
+        <div className="text-xs space-y-0.5">
+          <div>
+            <span className="font-bold text-signal-white">{member.name}</span>{" "}
+            {member.isCaptain && <span className="text-signal-green font-semibold">[captain]</span>}
+          </div>
+          <span className="block text-static-grey/70">
             {member.college} · {member.collegeEmail} {member.phone && `· ${member.phone}`}
           </span>
-          {error && <span className="block text-xs text-corruption-violet">{error}</span>}
+          {error && <span className="block text-corruption-violet">&gt; {error}</span>}
           {showRemoveConfirm && (
             <div className="mt-2 flex items-center gap-2 border-t border-corruption-violet/30 pt-2">
-              <span className="text-xs text-corruption-violet">Remove this member?</span>
+              <span className="text-xs text-corruption-violet">Remove member?</span>
               <button
                 disabled={isPending}
                 onClick={() =>
@@ -63,15 +65,15 @@ function MemberRow({ member }: { member: Member }) {
                     else setShowRemoveConfirm(false);
                   })
                 }
-                className="font-[var(--font-data)] text-xs text-corruption-violet hover:underline disabled:opacity-40"
+                className="text-xs font-bold text-corruption-violet hover:underline disabled:opacity-40"
               >
-                YES
+                [YES]
               </button>
               <button
                 onClick={() => setShowRemoveConfirm(false)}
-                className="font-[var(--font-data)] text-xs text-static-grey hover:text-signal-white"
+                className="text-xs text-static-grey hover:text-signal-white"
               >
-                NO
+                [NO]
               </button>
             </div>
           )}
@@ -79,17 +81,17 @@ function MemberRow({ member }: { member: Member }) {
         <div className="flex shrink-0 gap-2">
           <button
             onClick={() => setEditing(true)}
-            className="font-[var(--font-data)] text-xs text-static-grey hover:text-signal-green"
+            className="border border-static-grey/30 px-2 py-0.5 text-xs text-static-grey hover:border-signal-green hover:text-signal-green transition-colors"
           >
-            EDIT
+            ./edit
           </button>
           {!member.isCaptain && (
             <button
               disabled={isPending}
               onClick={() => setShowRemoveConfirm(true)}
-              className="font-[var(--font-data)] text-xs text-corruption-violet hover:underline disabled:opacity-40"
+              className="border border-corruption-violet/40 px-2 py-0.5 text-xs text-corruption-violet hover:border-corruption-violet hover:bg-corruption-violet/10 disabled:opacity-40 transition-colors"
             >
-              REMOVE
+              ./remove
             </button>
           )}
         </div>
@@ -98,7 +100,7 @@ function MemberRow({ member }: { member: Member }) {
   }
 
   return (
-    <div className="space-y-2 border border-signal-green/50 p-3">
+    <div className="space-y-2 border border-signal-green/40 bg-[#050505] p-3 font-[var(--font-data)]">
       <input
         placeholder="Name"
         value={form.name}
@@ -123,8 +125,8 @@ function MemberRow({ member }: { member: Member }) {
         onChange={(e) => setForm({ ...form, phone: e.target.value })}
         className={fieldClass}
       />
-      {error && <p className="text-xs text-corruption-violet">{error}</p>}
-      <div className="flex gap-2">
+      {error && <p className="text-xs text-corruption-violet">&gt; {error}</p>}
+      <div className="flex gap-2 pt-1">
         <button
           disabled={isPending}
           onClick={() =>
@@ -135,9 +137,9 @@ function MemberRow({ member }: { member: Member }) {
               else setEditing(false);
             })
           }
-          className="border border-signal-green px-3 py-1 text-xs text-signal-green hover:bg-signal-green hover:text-void disabled:opacity-40"
+          className="border border-signal-green bg-signal-green px-3 py-1 font-[var(--font-display)] text-xs font-bold text-void hover:bg-transparent hover:text-signal-green disabled:opacity-40 transition-colors"
         >
-          SAVE
+          ./save
         </button>
         <button
           onClick={() => {
@@ -150,9 +152,9 @@ function MemberRow({ member }: { member: Member }) {
               phone: member.phone ?? "",
             });
           }}
-          className="border border-static-grey/50 px-3 py-1 text-xs text-static-grey"
+          className="border border-static-grey/40 px-3 py-1 font-[var(--font-display)] text-xs text-static-grey hover:text-signal-white transition-colors"
         >
-          CANCEL
+          cancel
         </button>
       </div>
     </div>
@@ -169,15 +171,15 @@ function AddMemberForm({ teamId }: { teamId: string }) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="border border-static-grey/50 px-3 py-1.5 font-[var(--font-data)] text-xs text-static-grey hover:border-signal-green hover:text-signal-green"
+        className="border border-static-grey/40 px-3 py-1.5 font-[var(--font-data)] text-xs text-static-grey hover:border-signal-green hover:text-signal-green transition-colors"
       >
-        + ADD MEMBER
+        + ./add_member
       </button>
     );
   }
 
   return (
-    <div className="space-y-2 border border-static-grey/40 p-3">
+    <div className="space-y-2 border border-static-grey/30 bg-[#050505] p-3 font-[var(--font-data)]">
       <input
         placeholder="Name"
         value={form.name}
@@ -202,8 +204,8 @@ function AddMemberForm({ teamId }: { teamId: string }) {
         onChange={(e) => setForm({ ...form, phone: e.target.value })}
         className={fieldClass}
       />
-      {error && <p className="text-xs text-corruption-violet">{error}</p>}
-      <div className="flex gap-2">
+      {error && <p className="text-xs text-corruption-violet">&gt; {error}</p>}
+      <div className="flex gap-2 pt-1">
         <button
           disabled={isPending}
           onClick={() =>
@@ -217,9 +219,9 @@ function AddMemberForm({ teamId }: { teamId: string }) {
               }
             })
           }
-          className="border border-signal-green px-3 py-1 text-xs text-signal-green hover:bg-signal-green hover:text-void disabled:opacity-40"
+          className="border border-signal-green bg-signal-green px-3 py-1 font-[var(--font-display)] text-xs font-bold text-void hover:bg-transparent hover:text-signal-green disabled:opacity-40 transition-colors"
         >
-          ADD
+          ./add
         </button>
         <button
           onClick={() => {
@@ -227,9 +229,9 @@ function AddMemberForm({ teamId }: { teamId: string }) {
             setError(null);
             setForm(EMPTY);
           }}
-          className="border border-static-grey/50 px-3 py-1 text-xs text-static-grey"
+          className="border border-static-grey/40 px-3 py-1 font-[var(--font-display)] text-xs text-static-grey hover:text-signal-white transition-colors"
         >
-          CANCEL
+          cancel
         </button>
       </div>
     </div>

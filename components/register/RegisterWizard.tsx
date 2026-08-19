@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -13,17 +14,23 @@ import { compressImage } from "@/lib/compressImage";
 import { submitRegistration } from "@/app/register/actions";
 import { StepIndicator } from "@/components/register/StepIndicator";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { TerminalWindow } from "@/components/ui/TerminalWindow";
 
 const EMPTY_MEMBER = { name: "", college: "", collegeEmail: "", phone: "" };
 
 const inputClass =
-  "w-full border border-static-grey/40 bg-transparent px-3 py-2 text-signal-white placeholder:text-static-grey/60 focus:border-signal-green";
-const labelClass = "mb-1 block font-[var(--font-data)] text-xs text-static-grey";
-const errorClass = "mt-1 text-xs text-corruption-violet";
-// Sticky on mobile so Back/Continue/Submit are always reachable without
-// scrolling past a long form — static (normal flow) from md up.
+  "w-full border border-static-grey/30 bg-[#050505] px-3 py-2 font-[var(--font-data)] text-sm text-signal-white placeholder:text-static-grey/40 focus:border-signal-green focus:outline-none transition-colors";
+const labelClass = "mb-2 block font-[var(--font-data)] text-xs text-static-grey/90";
+const errorClass = "mt-2 font-[var(--font-data)] text-xs text-corruption-violet";
 const stickyFooterClass =
-  "sticky bottom-0 -mx-4 flex gap-3 border-t border-static-grey/30 bg-void/95 px-4 py-4 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none";
+  "sticky bottom-0 -mx-6 -mb-6 mt-8 flex gap-3 border-t border-static-grey/20 bg-[#0a0a0a]/95 px-6 py-4 backdrop-blur md:static md:mx-0 md:mb-0 md:mt-8 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none";
+
+const STEP_TITLES = [
+  "$ ./register captain",
+  "$ ./register members",
+  "$ ./register payment",
+  "$ ./register status",
+];
 
 export function RegisterWizard() {
   const [step, setStep] = useState(0);
@@ -45,25 +52,20 @@ export function RegisterWizard() {
     defaultValues: {
       teamName: "",
       captain: { name: "", college: "", collegeEmail: "", phone: "" },
-      members: [EMPTY_MEMBER], // Start with 1 member (minimum 2 total including captain)
+      members: [EMPTY_MEMBER],
     },
     mode: "onBlur",
   });
 
   const { fields, append, remove } = useFieldArray({ control, name: "members" });
 
-  // Revoke the object URL on unmount too, not just on replacement.
   useEffect(() => {
     return () => {
       if (screenshotPreviewUrl) URL.revokeObjectURL(screenshotPreviewUrl);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [screenshotPreviewUrl]);
 
   const goNext = async () => {
-    // Validate only the fields relevant to the step we're leaving, not the
-    // whole form — so a typo in step 1 doesn't block navigating there from
-    // step 2's error state.
     const fieldsToValidate: (keyof RegistrationDetailsInput | `members.${number}.${string}`)[] =
       step === 0 ? ["teamName", "captain"] : step === 1 ? ["members"] : [];
     const valid = fieldsToValidate.length ? await trigger(fieldsToValidate as never) : true;
@@ -76,16 +78,12 @@ export function RegisterWizard() {
     setScreenshotError(null);
     setScreenshot(null);
 
-    // Revoke the previous preview URL before replacing it — object URLs
-    // aren't garbage-collected automatically.
     if (screenshotPreviewUrl) {
       URL.revokeObjectURL(screenshotPreviewUrl);
       setScreenshotPreviewUrl(null);
     }
 
-    if (!file) {
-      return;
-    }
+    if (!file) return;
     if (!ACCEPTED_SCREENSHOT_TYPES.includes(file.type)) {
       setScreenshotError("Upload a JPG, PNG, or WebP image.");
       return;
@@ -95,7 +93,6 @@ export function RegisterWizard() {
       return;
     }
 
-    // Only set state if file passed all validations
     setScreenshot(file);
     setScreenshotPreviewUrl(URL.createObjectURL(file));
   };
@@ -138,257 +135,388 @@ export function RegisterWizard() {
     }
   };
 
-  if (step === 3 && accessCode) {
-    const dashboardPath = `/dashboard/${accessCode}`;
-    return (
-      <div className="mx-auto max-w-xl px-4 py-20">
-        <StepIndicator current={3} />
-        <p className="mt-8 font-[var(--font-display)] text-sm text-signal-green">
-          &gt; REGISTRATION RECEIVED
-        </p>
-        <h1 className="mt-2 font-[var(--font-display)] text-3xl font-bold text-signal-white">
-          Save this code — it&apos;s the only way to check your status
-        </h1>
-        <p className="mt-4 text-static-grey">
-          Write it down, screenshot it, or copy it somewhere safe right now. You can check your team's status on the dashboard page.
-        </p>
-        <div className="mt-6 border border-signal-green p-4">
-          <p className="break-all font-[var(--font-data)] text-signal-green">{dashboardPath}</p>
-        </div>
-        <div className="mt-4 flex gap-3">
-          <CopyButton value={typeof window !== "undefined" ? window.location.origin + dashboardPath : dashboardPath} />
-          <a
-            href={dashboardPath}
-            className="border border-static-grey/50 px-4 py-2 font-[var(--font-display)] text-sm text-static-grey hover:border-signal-green hover:text-signal-green"
-          >
-            VIEW STATUS →
-          </a>
-        </div>
-        <p className="mt-6 text-xs text-static-grey">
-          Lost this link later? Contact us directly.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <div className="mx-auto max-w-xl px-4 py-16">
-      <StepIndicator current={step} />
+    <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:py-16">
+      <div className="mb-6 flex justify-center">
+        <StepIndicator current={step} />
+      </div>
 
-      {step === 0 && (
-        <div className="mt-8 space-y-6">
-          <h1 className="font-[var(--font-display)] text-2xl font-bold text-signal-white">
-            Team &amp; captain
-          </h1>
-          <div>
-            <label className={labelClass} htmlFor="teamName">
-              Team name
-            </label>
-            <input id="teamName" className={inputClass} {...register("teamName")} />
-            {errors.teamName && <p className={errorClass}>{errors.teamName.message}</p>}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="captainName">
-              Captain name
-            </label>
-            <input id="captainName" className={inputClass} {...register("captain.name")} />
-            {errors.captain?.name && <p className={errorClass}>{errors.captain.name.message}</p>}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="captainCollege">
-              Captain college
-            </label>
-            <input id="captainCollege" className={inputClass} {...register("captain.college")} />
-            {errors.captain?.college && (
-              <p className={errorClass}>{errors.captain.college.message}</p>
-            )}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="captainEmail">
-              Captain college email
-            </label>
-            <input
-              id="captainEmail"
-              type="email"
-              className={inputClass}
-              {...register("captain.collegeEmail")}
-            />
-            {errors.captain?.collegeEmail && (
-              <p className={errorClass}>{errors.captain.collegeEmail.message}</p>
-            )}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="captainPhone">
-              Captain phone (required)
-            </label>
-            <input id="captainPhone" className={inputClass} {...register("captain.phone")} />
-            {errors.captain?.phone && <p className={errorClass}>{errors.captain.phone.message}</p>}
-          </div>
-
-          {/* Honeypot — hidden from real users via CSS, visible to most bots that fill every field */}
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            className="absolute left-[-9999px]"
-            aria-hidden="true"
-            {...register("website" as never)}
-          />
-
-          <div className={stickyFooterClass}>
-            <button
-              type="button"
-              onClick={goNext}
-              className="border border-signal-green bg-signal-green px-6 py-3 font-[var(--font-display)] text-sm font-bold text-void hover:bg-transparent hover:text-signal-green"
-            >
-              CONTINUE →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === 1 && (
-        <div className="mt-8 space-y-6">
-          <h1 className="font-[var(--font-display)] text-2xl font-bold text-signal-white">
-            Team members
-          </h1>
-          <p className="text-sm text-static-grey">
-            At least 1 additional member required (2-3 people total including captain).
-          </p>
-
-          {fields.map((field, index) => (
-            <div key={field.id} className="space-y-3 border border-static-grey/30 p-4">
-              <div className="flex items-center justify-between">
-                <span className="font-[var(--font-data)] text-xs text-static-grey">
-                  MEMBER {index + 2}
-                </span>
-                {fields.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => remove(index)}
-                    className="text-xs text-corruption-violet hover:underline"
-                  >
-                    Remove
-                  </button>
-                )}
-              </div>
+      <TerminalWindow title={STEP_TITLES[step]} maxWidth="4xl" minHeight="lg">
+        {step === 0 && (
+          <div className="flex grow flex-col justify-between space-y-6">
+            <div className="space-y-8">
               <div>
-                <label className={labelClass}>Name</label>
-                <input className={inputClass} {...register(`members.${index}.name`)} />
-                {errors.members?.[index]?.name && (
-                  <p className={errorClass}>{errors.members[index]?.name?.message}</p>
-                )}
+                <h2 className="font-[var(--font-display)] text-lg font-bold text-signal-white">
+                  TEAM &amp; CAPTAIN DETAILS
+                </h2>
+                <p className="mt-1 font-[var(--font-data)] text-xs text-static-grey/60">
+                  # Fill in primary contact and team identity
+                </p>
               </div>
+
               <div>
-                <label className={labelClass}>College (optional — blank means same as captain)</label>
-                <input className={inputClass} {...register(`members.${index}.college`)} />
-                {errors.members?.[index]?.college && (
-                  <p className={errorClass}>{errors.members[index]?.college?.message}</p>
-                )}
-              </div>
-              <div>
-                <label className={labelClass}>College email</label>
+                <label className={labelClass} htmlFor="teamName">
+                  team_name
+                </label>
                 <input
-                  type="email"
+                  id="teamName"
+                  placeholder="e.g. CyberPhantoms"
                   className={inputClass}
-                  {...register(`members.${index}.collegeEmail`)}
+                  {...register("teamName")}
                 />
-                {errors.members?.[index]?.collegeEmail && (
-                  <p className={errorClass}>{errors.members[index]?.collegeEmail?.message}</p>
+                {errors.teamName && (
+                  <p className={errorClass}>{errors.teamName.message}</p>
                 )}
               </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass} htmlFor="captainName">
+                    captain_name
+                  </label>
+                  <input
+                    id="captainName"
+                    placeholder="Full Name"
+                    className={inputClass}
+                    {...register("captain.name")}
+                  />
+                  {errors.captain?.name && (
+                    <p className={errorClass}>{errors.captain.name.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className={labelClass} htmlFor="captainCollege">
+                    captain_college
+                  </label>
+                  <input
+                    id="captainCollege"
+                    placeholder="University / College Name"
+                    className={inputClass}
+                    {...register("captain.college")}
+                  />
+                  {errors.captain?.college && (
+                    <p className={errorClass}>{errors.captain.college.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className={labelClass} htmlFor="captainEmail">
+                    captain_college_email
+                  </label>
+                  <input
+                    id="captainEmail"
+                    type="email"
+                    placeholder="captain@college.edu"
+                    className={inputClass}
+                    {...register("captain.collegeEmail")}
+                  />
+                  {errors.captain?.collegeEmail && (
+                    <p className={errorClass}>{errors.captain.collegeEmail.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className={labelClass} htmlFor="captainPhone">
+                    captain_phone
+                  </label>
+                  <input
+                    id="captainPhone"
+                    placeholder="10-digit phone number"
+                    className={inputClass}
+                    {...register("captain.phone")}
+                  />
+                  {errors.captain?.phone && (
+                    <p className={errorClass}>{errors.captain.phone.message}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Honeypot */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                className="absolute left-[-9999px]"
+                aria-hidden="true"
+                {...register("website" as never)}
+              />
+            </div>
+
+            <div className={stickyFooterClass}>
+              <button
+                type="button"
+                onClick={goNext}
+                className="border border-corruption-violet bg-corruption-violet px-6 py-2.5 font-[var(--font-display)] text-sm font-bold text-void transition-colors hover:bg-transparent hover:text-corruption-violet"
+              >
+                ./continue
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 1 && (
+          <div className="flex grow flex-col justify-between space-y-6">
+            <div className="space-y-5">
               <div>
-                <label className={labelClass}>Phone (required)</label>
-                <input className={inputClass} {...register(`members.${index}.phone`)} />
-                {errors.members?.[index]?.phone && (
-                  <p className={errorClass}>{errors.members[index]?.phone?.message}</p>
-                )}
+                <h2 className="font-[var(--font-display)] text-lg font-bold text-signal-white">
+                  TEAM MEMBERS
+                </h2>
+                <p className="mt-1 font-[var(--font-data)] text-xs text-static-grey/60">
+                  # Min 1 additional member required (2-3 people total including captain)
+                </p>
+              </div>
+
+              {fields.map((field, index) => (
+                <div
+                  key={field.id}
+                  className="space-y-4 border border-static-grey/20 bg-[#050505] p-5"
+                >
+                  <div className="flex items-center justify-between border-b border-static-grey/20 pb-2">
+                    <span className="font-[var(--font-data)] text-xs font-bold text-signal-green">
+                      [MEMBER_0{index + 2}]
+                    </span>
+                    {fields.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => remove(index)}
+                        className="font-[var(--font-data)] text-xs text-corruption-violet hover:underline"
+                      >
+                        [remove]
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className={labelClass}>name</label>
+                      <input
+                        placeholder="Member Name"
+                        className={inputClass}
+                        {...register(`members.${index}.name`)}
+                      />
+                      {errors.members?.[index]?.name && (
+                        <p className={errorClass}>
+                          {errors.members[index]?.name?.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className={labelClass}>
+                        college <span className="text-static-grey/40">(optional)</span>
+                      </label>
+                      <input
+                        placeholder="Member College (leave blank if same)"
+                        className={inputClass}
+                        {...register(`members.${index}.college`)}
+                      />
+                      {errors.members?.[index]?.college && (
+                        <p className={errorClass}>
+                          {errors.members[index]?.college?.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className={labelClass}>college_email</label>
+                      <input
+                        type="email"
+                        placeholder="member@college.edu"
+                        className={inputClass}
+                        {...register(`members.${index}.collegeEmail`)}
+                      />
+                      {errors.members?.[index]?.collegeEmail && (
+                        <p className={errorClass}>
+                          {errors.members[index]?.collegeEmail?.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className={labelClass}>phone</label>
+                      <input
+                        placeholder="10-digit phone number"
+                        className={inputClass}
+                        {...register(`members.${index}.phone`)}
+                      />
+                      {errors.members?.[index]?.phone && (
+                        <p className={errorClass}>
+                          {errors.members[index]?.phone?.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              {fields.length < 2 && (
+                <button
+                  type="button"
+                  onClick={() => append(EMPTY_MEMBER)}
+                  className="border border-static-grey/40 px-4 py-2 font-[var(--font-display)] text-xs text-static-grey hover:border-signal-green hover:text-signal-green"
+                >
+                  + ADD MEMBER
+                </button>
+              )}
+            </div>
+
+            <div className={stickyFooterClass}>
+              <button
+                type="button"
+                onClick={goBack}
+                className="border border-static-grey/40 px-5 py-2.5 font-[var(--font-display)] text-sm text-static-grey hover:text-signal-white"
+              >
+                ← back
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                className="border border-corruption-violet bg-corruption-violet px-6 py-2.5 font-[var(--font-display)] text-sm font-bold text-void transition-colors hover:bg-transparent hover:text-corruption-violet"
+              >
+                ./continue
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="flex grow flex-col justify-between space-y-6">
+            <div className="space-y-6">
+              <div>
+                <h2 className="font-[var(--font-display)] text-lg font-bold text-signal-white">
+                  PAYMENT VERIFICATION
+                </h2>
+                <p className="mt-1 font-[var(--font-data)] text-xs text-static-grey/60">
+                  # ₹300 per team. Scan QR code, then attach payment screenshot.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 items-center">
+                <div className="flex flex-col items-center justify-center gap-3 border border-dashed border-static-grey/30 bg-[#050505] p-5 text-center">
+                  <div className="overflow-hidden rounded bg-white p-2 border border-static-grey/30 shadow-md">
+                    <Image
+                      src="/qr_code.jpg"
+                      alt="Dead Drop CTF UPI Payment QR Code"
+                      width={200}
+                      height={200}
+                      className="h-48 w-48 object-contain"
+                      priority
+                    />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="font-[var(--font-data)] text-xs text-signal-green">
+                      UPI ID: abhayemmanuel05@oksbi
+                    </p>
+                    <p className="font-[var(--font-data)] text-xs text-static-grey/60">
+                      Amount: ₹300.00
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <label className={labelClass} htmlFor="screenshot">
+                      upload_screenshot
+                    </label>
+                    <input
+                      id="screenshot"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="w-full border border-static-grey/30 bg-[#050505] p-3 font-[var(--font-data)] text-xs text-static-grey file:mr-3 file:border file:border-static-grey/40 file:bg-transparent file:px-3 file:py-1.5 file:font-[var(--font-data)] file:text-xs file:text-signal-green hover:file:border-signal-green"
+                      onChange={(e) => handleScreenshotChange(e.target.files?.[0] ?? null)}
+                    />
+                    {screenshotError && (
+                      <p className={errorClass}>&gt; error: {screenshotError}</p>
+                    )}
+                    {screenshot && !screenshotError && (
+                      <p className="mt-1 font-[var(--font-data)] text-xs text-signal-green">
+                        ✓ {screenshot.name} attached
+                      </p>
+                    )}
+                  </div>
+
+                  {submitError && (
+                    <p className={errorClass}>&gt; error: {submitError}</p>
+                  )}
+                </div>
               </div>
             </div>
-          ))}
 
-          {fields.length < 2 && (
-            <button
-              type="button"
-              onClick={() => append(EMPTY_MEMBER)}
-              className="border border-static-grey/50 px-4 py-2 font-[var(--font-display)] text-sm text-static-grey hover:border-signal-green hover:text-signal-green"
-            >
-              + ADD MEMBER
-            </button>
-          )}
-
-          <div className={stickyFooterClass}>
-            <button
-              type="button"
-              onClick={goBack}
-              className="border border-static-grey/50 px-6 py-3 font-[var(--font-display)] text-sm text-static-grey hover:text-signal-green"
-            >
-              ← BACK
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              className="border border-signal-green bg-signal-green px-6 py-3 font-[var(--font-display)] text-sm font-bold text-void hover:bg-transparent hover:text-signal-green"
-            >
-              CONTINUE →
-            </button>
+            <div className={stickyFooterClass}>
+              <button
+                type="button"
+                onClick={goBack}
+                disabled={submitting}
+                className="border border-static-grey/40 px-5 py-2.5 font-[var(--font-display)] text-sm text-static-grey hover:text-signal-white disabled:opacity-50"
+              >
+                ← back
+              </button>
+              <button
+                type="button"
+                onClick={handleFinalSubmit}
+                disabled={submitting}
+                className="border border-signal-green bg-signal-green px-6 py-2.5 font-[var(--font-display)] text-sm font-bold text-void transition-colors hover:bg-transparent hover:text-signal-green disabled:opacity-50"
+              >
+                {submitting ? "SUBMITTING_DATA…" : "./submit_registration"}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {step === 2 && (
-        <div className="mt-8 space-y-6">
-          <h1 className="font-[var(--font-display)] text-2xl font-bold text-signal-white">
-            Payment
-          </h1>
-          <p className="text-sm text-static-grey">
-            ₹300 per team. Scan the QR below, then upload a screenshot of the completed payment.
-          </p>
+        {step === 3 && accessCode && (
+          <div className="flex grow flex-col justify-between space-y-6">
+            <div className="space-y-6">
+              <div>
+                <p className="font-[var(--font-data)] text-xs text-signal-green">
+                  ✓ [REGISTRATION_CONFIRMED]
+                </p>
+                <h2 className="mt-1 font-[var(--font-display)] text-xl font-bold text-signal-white">
+                  SAVE YOUR ACCESS CODE
+                </h2>
+                <p className="mt-2 font-[var(--font-data)] text-xs text-static-grey">
+                  Write it down or copy it now. This code is your unique identifier to check registration approval status.
+                </p>
+              </div>
 
-          <div className="flex h-48 w-48 items-center justify-center border border-static-grey/40 font-[var(--font-data)] text-xs text-static-grey">
-            {/* TODO: swap for the real QR code image once UPI details are locked */}
-            QR PLACEHOLDER
+              <div className="border border-signal-green/40 bg-[#050505] p-5">
+                <span className="font-[var(--font-data)] text-xs text-static-grey/60 block mb-1">
+                  access_code:
+                </span>
+                <p className="break-all font-[var(--font-data)] text-xl font-bold text-signal-green">
+                  {accessCode}
+                </p>
+                <span className="font-[var(--font-data)] text-xs text-static-grey/60 block mt-3 mb-1">
+                  status_url:
+                </span>
+                <p className="break-all font-[var(--font-data)] text-sm text-signal-white">
+                  /dashboard/{accessCode}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <CopyButton
+                  value={
+                    typeof window !== "undefined"
+                      ? `${window.location.origin}/dashboard/${accessCode}`
+                      : `/dashboard/${accessCode}`
+                  }
+                />
+                <a
+                  href={`/dashboard/${accessCode}`}
+                  className="border border-corruption-violet bg-corruption-violet px-5 py-2 font-[var(--font-display)] text-sm font-bold text-void transition-colors hover:bg-transparent hover:text-corruption-violet"
+                >
+                  ./view_status
+                </a>
+              </div>
+            </div>
+
+            <p className="font-[var(--font-data)] text-xs text-static-grey/60">
+              # Lost the link? Contact CTF organizers with your team name.
+            </p>
           </div>
-
-          <div>
-            <label className={labelClass} htmlFor="screenshot">
-              Payment screenshot
-            </label>
-            <input
-              id="screenshot"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              className="text-sm text-static-grey"
-              onChange={(e) => handleScreenshotChange(e.target.files?.[0] ?? null)}
-            />
-            {screenshotError && <p className={errorClass}>{screenshotError}</p>}
-            {screenshot && !screenshotError && (
-              <p className="mt-1 text-xs text-signal-green">✓ {screenshot.name} selected</p>
-            )}
-          </div>
-
-          {submitError && <p className={errorClass}>{submitError}</p>}
-
-          <div className={stickyFooterClass}>
-            <button
-              type="button"
-              onClick={goBack}
-              disabled={submitting}
-              className="border border-static-grey/50 px-6 py-3 font-[var(--font-display)] text-sm text-static-grey hover:text-signal-green disabled:opacity-50"
-            >
-              ← BACK
-            </button>
-            <button
-              type="button"
-              onClick={handleFinalSubmit}
-              disabled={submitting}
-              className="border border-signal-green bg-signal-green px-6 py-3 font-[var(--font-display)] text-sm font-bold text-void hover:bg-transparent hover:text-signal-green disabled:opacity-50"
-            >
-              {submitting ? "SUBMITTING…" : "SUBMIT REGISTRATION"}
-            </button>
-          </div>
-        </div>
-      )}
+        )}
+      </TerminalWindow>
     </div>
   );
 }

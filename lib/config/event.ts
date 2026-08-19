@@ -1,0 +1,58 @@
+/**
+ * Central Event Configuration for Dead Drop CTF
+ * Edit this file to easily update Event Date, Time, Schedule, Venue, and Prizes.
+ */
+
+export interface PrizeItem {
+  place: string;
+  amount: string;
+  color?: string;
+}
+
+export const EVENT_CONFIG = {
+  // ─── DATE & TIME CONFIGURATION ─────────────────────────────────────────
+  date: {
+    /** Set to true if the date is not yet finalized */
+    isTBA: true,
+    /** Display text shown in UI when finalized (or "TBA") */
+    displayText: "TBA", // e.g. "02 NOV 2026 (SAT)" or "TBA"
+    /** Target ISO string for the Countdown Timer. Set to null if TBA. */
+    isoDate: null as string | null, // e.g. "2026-11-02T09:00:00+05:30" or null
+  },
+
+  runtime: {
+    /** Set to true if timing is not yet finalized */
+    isTBA: true,
+    /** Display string for runtime/schedule */
+    displayText: "TBA", // e.g. "09:00 - 20:00" or "TBA"
+    /** Duration blurb */
+    durationText: "10-12HR JEOPARDY",
+  },
+
+  // ─── VENUE & PARTICIPATION DETAILS ─────────────────────────────────────
+  venue: {
+    name: "Acharya Institute of Technology",
+    city: "Bangalore",
+    fullLocation: "Acharya Institute of Technology, Bangalore",
+    mapsUrl: "https://maps.app.goo.gl/mu3h1kMui8tMU4iW6",
+  },
+
+  format: "jeopardy_style",
+  teamSize: "2-3 players",
+  access: "students from any university",
+  status: "registration_open_",
+
+  // ─── PRIZES CONFIGURATION ──────────────────────────────────────────────
+  prizes: {
+    /** Set to true if the prize pool is to be announced */
+    isTBA: true,
+    /** Overall prize pool text (e.g. "₹16,000+" or "TBA") */
+    totalPool: "₹16,000+",
+    /** Individual prize breakdown */
+    list: [
+      { place: "1st", amount: "₹8,000", color: "text-signal-white" },
+      { place: "2nd", amount: "₹5,000", color: "text-signal-white" },
+      { place: "3rd", amount: "₹3,000", color: "text-signal-white" },
+    ] as PrizeItem[],
+  },
+};

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "home" },
@@ -77,12 +77,27 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Right column — Connect */}
+          {/* Right column — Contact */}
           <div>
             <h3 className="mb-4 font-[var(--font-display)] text-sm font-bold uppercase tracking-widest text-signal-white">
-              Connect
+              Contact
             </h3>
             <ul className="flex flex-col gap-3">
+              <li>
+                <div className="flex items-start gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white">
+                  <MapPin size={16} className="mt-0.5 flex-shrink-0 text-alert-red" />
+                  <a href="https://maps.app.goo.gl/mu3h1kMui8tMU4iW6" target="_blank" rel="noopener noreferrer">Acharya Institute of Technology, Bangalore</a>
+                </div>
+              </li>
+              <li>
+                <a
+                  href="mailto:abhayemmanuel05@gmail.com"
+                  className="flex items-center gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white"
+                >
+                  <Mail size={16} className="text-alert-red" />
+                  abhayemmanuel05@gmail.com
+                </a>
+              </li>
               <li>
                 <a
                   href="https://www.instagram.com/thebigo_ait/"
@@ -92,15 +107,6 @@ export function Footer() {
                 >
                   <InstagramIcon size={16} className="text-alert-red" />
                   instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:abhayemmanuel05@gmail.com"
-                  className="flex items-center gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white"
-                >
-                  <Mail size={16} className="text-alert-red" />
-                  abhayemmanuel05@gmail.com
                 </a>
               </li>
             </ul>

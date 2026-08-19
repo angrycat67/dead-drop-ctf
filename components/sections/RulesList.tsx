@@ -11,20 +11,21 @@ const DRAFT_RULES = [
 
 export function RulesList() {
   return (
-    <div className="mt-8">
-      <p className="mb-3 font-[var(--font-display)] text-xs text-corruption-violet">
-        DRAFT — review before publishing
+    <div className="mt-8 font-[var(--font-data)] text-sm">
+      <p className="mb-3 text-xs text-corruption-violet">
+        # DRAFT — review before publishing
       </p>
-      <ul className="space-y-2">
-        {DRAFT_RULES.map((rule) => (
-          <li key={rule} className="flex gap-3 text-sm text-static-grey">
-            <span className="text-signal-green" aria-hidden="true">
-              ›
+      <div className="space-y-1">
+        {DRAFT_RULES.map((rule, i) => (
+          <div key={rule} className="flex items-baseline gap-0">
+            <span className="text-static-grey/40 text-xs w-6 text-right shrink-0 select-none">
+              {String(i + 1).padStart(2, " ")}
             </span>
-            {rule}
-          </li>
+            <span className="text-signal-green/40 mx-1 select-none">│</span>
+            <span className="text-static-grey">{rule}</span>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

@@ -3,9 +3,8 @@ import type { TeamStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { LogoutButton } from "@/components/admin/LogoutButton";
+import { TerminalWindow } from "@/components/ui/TerminalWindow";
 
-// middleware.ts already gates every request to this route — this page
-// assumes it only ever renders for an authenticated admin.
 export const metadata: Metadata = {
   title: "Admin — Dead Drop CTF",
   robots: { index: false, follow: false },
@@ -18,15 +17,6 @@ interface PageProps {
   searchParams: Promise<{ page?: string; status?: string }>;
 }
 
-/**
- * Server-side pagination + filtering — the team table used to fetch
- * *every* team unconditionally on every load. Fine at ~30 teams, but the
- * query itself was unbounded, so nothing stopped it from getting
- * expensive as the table grows (or floods, if rate limiting hadn't also
- * been added). Filtering happens in the WHERE clause now, not after the
- * fact in the browser, so the two work together instead of the client
- * filtering an already-fully-fetched list.
- */
 export default async function AdminPage({ searchParams }: PageProps) {
   const params = await searchParams;
 
@@ -55,32 +45,40 @@ export default async function AdminPage({ searchParams }: PageProps) {
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
   const counts = {
     ALL: statusCounts.reduce((sum, s) => sum + s._count, 0),
-    PENDING_VERIFICATION: statusCounts.find((s) => s.status === "PENDING_VERIFICATION")?._count ?? 0,
+    PENDING_VERIFICATION:
+      statusCounts.find((s) => s.status === "PENDING_VERIFICATION")?._count ?? 0,
     CONFIRMED: statusCounts.find((s) => s.status === "CONFIRMED")?._count ?? 0,
     REJECTED: statusCounts.find((s) => s.status === "REJECTED")?._count ?? 0,
   };
 
   return (
-    <div className="relative mx-auto max-w-6xl px-4 py-10">
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <p className="font-[var(--font-display)] text-sm text-signal-green">
-              DEAD DROP CTF — ADMIN
-            </p>
-            <h1 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-signal-white">
-              {counts.ALL} teams registered
-            </h1>
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
+      <TerminalWindow title="$ ./admin --root-session" maxWidth="full" minHeight="lg">
+        <div className="space-y-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-static-grey/20 pb-4">
+            <div>
+              <p className="font-[var(--font-data)] text-xs text-signal-green">
+                ● ROOT_SESSION_ACTIVE
+              </p>
+              <h1 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-signal-white">
+                TEAM REGISTRATION MANIFEST
+              </h1>
+              <p className="font-[var(--font-data)] text-xs text-static-grey/70 mt-0.5">
+                # {counts.ALL} total teams · {counts.PENDING_VERIFICATION} pending verification
+              </p>
+            </div>
+            <LogoutButton />
           </div>
-          <LogoutButton />
-        </div>
 
-        <AdminDashboard
-          teams={teams.map((t) => ({ ...t, createdAt: t.createdAt.toISOString() }))}
-          counts={counts}
-          currentStatus={status ?? "ALL"}
-          currentPage={page}
-          totalPages={totalPages}
-        />
-      </div>
+          <AdminDashboard
+            teams={teams.map((t) => ({ ...t, createdAt: t.createdAt.toISOString() }))}
+            counts={counts}
+            currentStatus={status ?? "ALL"}
+            currentPage={page}
+            totalPages={totalPages}
+          />
+        </div>
+      </TerminalWindow>
+    </div>
   );
 }
