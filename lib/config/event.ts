@@ -33,12 +33,13 @@ export const EVENT_CONFIG = {
   venue: {
     name: "Acharya Institute of Technology",
     city: "Bangalore",
-    fullLocation: "Acharya Institute of Technology, Bangalore",
+    fullLocation: "Acharya Institute of Technology",
     mapsUrl: "https://maps.app.goo.gl/mu3h1kMui8tMU4iW6",
   },
 
   format: "jeopardy_style",
   teamSize: "2-3 players",
+  registration_fee: "₹300 per team",
   access: "students from any university",
   status: "registration_open_",
 

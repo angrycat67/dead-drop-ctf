@@ -31,12 +31,12 @@ export default function CheckStatusPage() {
       return;
     }
 
-    router.push(`/dashboard/${trimmed}`);
+    router.push(`/status/${trimmed}`);
   };
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-16 sm:py-24">
-      <TerminalWindow title="$ ./dashboard --lookup" maxWidth="2xl" minHeight="md">
+      <TerminalWindow title="$ ./status --lookup" maxWidth="2xl" minHeight="md">
         <div className="flex grow flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div>

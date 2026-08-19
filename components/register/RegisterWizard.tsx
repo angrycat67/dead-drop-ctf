@@ -437,7 +437,7 @@ export function RegisterWizard() {
                   </div>
 
                   {submitError && (
-                    <p className={errorClass}>&gt; error: {submitError}</p>
+                    <p className={errorClass}>{submitError}</p>
                   )}
                 </div>
               </div>
@@ -490,7 +490,7 @@ export function RegisterWizard() {
                   status_url:
                 </span>
                 <p className="break-all font-[var(--font-data)] text-sm text-signal-white">
-                  /dashboard/{accessCode}
+                  /status/{accessCode}
                 </p>
               </div>
 
@@ -498,12 +498,12 @@ export function RegisterWizard() {
                 <CopyButton
                   value={
                     typeof window !== "undefined"
-                      ? `${window.location.origin}/dashboard/${accessCode}`
-                      : `/dashboard/${accessCode}`
+                      ? `${window.location.origin}/status/${accessCode}`
+                      : `/status/${accessCode}`
                   }
                 />
                 <a
-                  href={`/dashboard/${accessCode}`}
+                  href={`/status/${accessCode}`}
                   className="border border-corruption-violet bg-corruption-violet px-5 py-2 font-[var(--font-display)] text-sm font-bold text-void transition-colors hover:bg-transparent hover:text-corruption-violet"
                 >
                   ./view_status

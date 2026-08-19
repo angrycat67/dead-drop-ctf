@@ -12,10 +12,7 @@ const DRAFT_RULES = [
 export function RulesList() {
   return (
     <div className="mt-8 font-[var(--font-data)] text-sm">
-      <p className="mb-3 text-xs text-corruption-violet">
-        # DRAFT — review before publishing
-      </p>
-      <div className="space-y-1">
+      <div className="space-y-4">
         {DRAFT_RULES.map((rule, i) => (
           <div key={rule} className="flex items-baseline gap-0">
             <span className="text-static-grey/40 text-xs w-6 text-right shrink-0 select-none">

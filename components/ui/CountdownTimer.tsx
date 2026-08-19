@@ -60,11 +60,11 @@ export function CountdownTimer({ targetDate }: CountdownTimerProps) {
   // mismatch between server render time and client render time.
   if (!timeLeft) {
     return (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-hidden="true">
+      <div className="grid grid-cols-4 gap-2 sm:gap-3" aria-hidden="true">
         {UNITS.map((u) => (
-          <div key={u.key} className="border border-static-grey/40 p-4 text-center">
-            <div className="font-[var(--font-data)] text-3xl text-signal-green">--</div>
-            <div className="mt-1 font-[var(--font-data)] text-xs text-static-grey">{u.label}</div>
+          <div key={u.key} className="border border-static-grey/40 p-2 sm:p-4 text-center">
+            <div className="font-[var(--font-data)] text-lg sm:text-3xl text-signal-green">--</div>
+            <div className="mt-1 font-[var(--font-data)] text-[10px] sm:text-xs text-static-grey">{u.label}</div>
           </div>
         ))}
       </div>
@@ -73,16 +73,16 @@ export function CountdownTimer({ targetDate }: CountdownTimerProps) {
 
   return (
     <div
-      className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      className="grid grid-cols-4 gap-2 sm:gap-3"
       role="timer"
       aria-label={`Countdown to Dead Drop CTF: ${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, ${timeLeft.seconds} seconds`}
     >
       {UNITS.map((u) => (
-        <div key={u.key} className="border border-static-grey/40 p-4 text-center">
-          <div className="font-[var(--font-data)] text-3xl font-bold text-signal-green tabular-nums">
+        <div key={u.key} className="border border-static-grey/40 p-2 sm:p-4 text-center">
+          <div className="font-[var(--font-data)] text-lg sm:text-3xl font-bold text-signal-green tabular-nums">
             {String(timeLeft[u.key]).padStart(2, "0")}
           </div>
-          <div className="mt-1 font-[var(--font-data)] text-xs tracking-wider text-static-grey">
+          <div className="mt-1 font-[var(--font-data)] text-[10px] sm:text-xs tracking-wider text-static-grey">
             {u.label}
           </div>
         </div>

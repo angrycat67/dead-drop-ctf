@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { href: "/", label: "home" },
   { href: "/#about", label: "about" },
   { href: "/register", label: "register" },
-  { href: "/dashboard", label: "dashboard" },
+  { href: "/status", label: "check_status" },
 ];
 
 /* Inline Instagram SVG since lucide-react doesn't include brand icons */

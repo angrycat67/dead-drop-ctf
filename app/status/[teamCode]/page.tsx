@@ -16,7 +16,7 @@ interface PageProps {
   params: Promise<{ teamCode: string }>;
 }
 
-export default async function DashboardPage({ params }: PageProps) {
+export default async function StatusPage({ params }: PageProps) {
   const { teamCode } = await params;
 
   const team = await prisma.team.findFirst({
@@ -168,7 +168,7 @@ export default async function DashboardPage({ params }: PageProps) {
           {/* Footer Navigation */}
           <div className="flex flex-wrap items-center justify-between border-t border-static-grey/20 pt-5 gap-3">
             <Link
-              href="/dashboard"
+              href="/status"
               className="border border-static-grey/40 px-4 py-2 font-[var(--font-display)] text-xs text-static-grey hover:text-signal-white transition-colors"
             >
               ← Back

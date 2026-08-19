@@ -14,6 +14,7 @@ export function EventConfig() {
     },
     { label: "venue", value: EVENT_CONFIG.venue.fullLocation },
     { label: "team_size", value: EVENT_CONFIG.teamSize },
+    { label: "registration_fee", value: EVENT_CONFIG.registration_fee },
     { label: "access", value: EVENT_CONFIG.access },
     {
       label: "status",
@@ -24,13 +25,13 @@ export function EventConfig() {
 
   return (
     <TerminalWindow title="$ cat ./schedule.txt" maxWidth="2xl">
-      <div className="space-y-4 font-[var(--font-data)] text-sm">
+      <div className="space-y-4 font-[var(--font-data)]">
         {rows.map((row) => (
           <div key={row.label} className="flex items-baseline gap-3">
             <span className="shrink-0 text-static-grey/80">{row.label}</span>
             <span className="grow border-b border-dotted border-static-grey/30 mb-1" />
             <span
-              className={`shrink-0 text-right ${
+              className={`shrink-0 text-right text-xs sm:text-sm ${
                 row.color ?? "text-signal-white"
               }`}
             >
