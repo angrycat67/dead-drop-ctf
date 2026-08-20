@@ -12,6 +12,10 @@ export function EventConfig() {
       label: "runtime",
       value: EVENT_CONFIG.runtime.isTBA ? "TBA" : EVENT_CONFIG.runtime.displayText,
     },
+    {
+      label: "duration",
+      value: EVENT_CONFIG.runtime.durationText,
+    },
     { label: "venue", value: EVENT_CONFIG.venue.fullLocation },
     { label: "team_size", value: EVENT_CONFIG.teamSize },
     { label: "registration_fee", value: EVENT_CONFIG.registration_fee },

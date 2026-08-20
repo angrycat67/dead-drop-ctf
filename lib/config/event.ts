@@ -22,11 +22,11 @@ export const EVENT_CONFIG = {
 
   runtime: {
     /** Set to true if timing is not yet finalized */
-    isTBA: true,
+    isTBA: false,
     /** Display string for runtime/schedule */
-    displayText: "TBA", // e.g. "09:00 - 20:00" or "TBA"
+    displayText: "10:00AM - 04:00PM", // e.g. "09:00 - 20:00" or "TBA"
     /** Duration blurb */
-    durationText: "10-12HR JEOPARDY",
+    durationText: "6 hours",
   },
 
   // ─── VENUE & PARTICIPATION DETAILS ─────────────────────────────────────

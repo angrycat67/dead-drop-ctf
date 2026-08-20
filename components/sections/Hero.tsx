@@ -1,6 +1,8 @@
 import { CountdownTimer } from "@/components/ui/CountdownTimer";
 import { MapPin, ArrowRight } from "lucide-react";
 import { EVENT_CONFIG } from "@/lib/config/event";
+import { MobileAsciiBanner } from "@/components/ui/MobileAsciiBanner";
+import { DesktopAsciiBanner } from "@/components/ui/DesktopAsciiBanner";
 
 export function Hero() {
 
@@ -14,34 +16,15 @@ export function Hero() {
         </span>
       </div>
 
-      {/* Mobile ASCII Banner (2 lines - large & readable on small screens) */}
-      <pre
-        className="block sm:hidden font-[var(--font-data)] text-signal-green leading-[1.15] text-[0.50rem] xs:text-[0.60rem] pt-2 pb-4 select-none mx-auto"
-        aria-label="DEAD DROP CTF"
-      >{`██████╗ ███████╗ █████╗ ██████╗     ██████╗ ██████╗  ██████╗ ██████╗
-██╔══██╗██╔════╝██╔══██╗██╔══██╗    ██╔══██╗██╔══██╗██╔═══██╗██╔══██╗
-██║  ██║█████╗  ███████║██║  ██║    ██║  ██║██████╔╝██║   ██║██████╔╝
-██║  ██║██╔══╝  ██╔══██║██║  ██║    ██║  ██║██╔══██╗██║   ██║██╔═══╝
-██████╔╝███████╗██║  ██║██████╔╝    ██████╔╝██║  ██║╚██████╔╝██║
-╚═════╝ ╚══════╝╚═╝  ╚═╝╚═════╝     ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝
+      {/* Mobile Vector ASCII Banner */}
+      <div className="block sm:hidden w-full max-w-[340px] xs:max-w-[400px] mx-auto pt-2 pb-4 text-signal-green select-none">
+        <MobileAsciiBanner className="w-full h-auto drop-shadow-[0_0_8px_rgba(74,222,128,0.25)]" />
+      </div>
 
- ██████╗████████╗███████╗
-██╔════╝╚══██╔══╝██╔════╝
-██║        ██║   █████╗
-██║        ██║   ██╔══╝
-╚██████╗   ██║   ██║
- ╚═════╝   ╚═╝   ╚═╝`}</pre>
-
-      {/* Desktop ASCII Banner (1 line) */}
-      <pre
-        className="hidden sm:block font-[var(--font-data)] text-signal-green leading-[1.15] sm:text-[0.6rem] md:text-[0.68rem] lg:text-[0.7rem] pt-4 pb-6 overflow-x-auto select-none max-w-full mx-auto"
-        aria-label="DEAD DROP CTF"
-      >{`██████╗ ███████╗ █████╗ ██████╗     ██████╗ ██████╗  ██████╗ ██████╗     ██████╗████████╗███████╗
-██╔══██╗██╔════╝██╔══██╗██╔══██╗    ██╔══██╗██╔══██╗██╔═══██╗██╔══██╗    ██╔════╝╚══██╔══╝██╔════╝
-██║  ██║█████╗  ███████║██║  ██║    ██║  ██║██████╔╝██║   ██║██████╔╝    ██║        ██║   █████╗  
-██║  ██║██╔══╝  ██╔══██║██║  ██║    ██║  ██║██╔══██╗██║   ██║██╔═══╝     ██║        ██║   ██╔══╝  
-██████╔╝███████╗██║  ██║██████╔╝    ██████╔╝██║  ██║╚██████╔╝██║         ╚██████╗   ██║   ██║     
-╚═════╝ ╚══════╝╚═╝  ╚═╝╚═════╝     ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝          ╚═════╝   ╚═╝   ╚═╝     `}</pre>
+      {/* Desktop Vector ASCII Banner */}
+      <div className="hidden sm:block w-full max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto pt-4 pb-6 text-signal-green select-none">
+        <DesktopAsciiBanner className="w-full h-auto drop-shadow-[0_0_12px_rgba(74,222,128,0.25)]" />
+      </div>
       <h1 className="sr-only">DEAD DROP CTF</h1>
 
       {/* Location Subtitle under ASCII */}

@@ -2,10 +2,13 @@
 // event policy. Review and edit before this goes live; nothing here was
 // specified by the organizer, it's just a reasonable draft to react to.
 const DRAFT_RULES = [
-  "One account/team per person — no playing on two teams.",
-  "Don't attack the CTF infrastructure itself, only the challenges.",
-  "Don't share flags outside your team, in public channels, or on write-ups until the event ends.",
-  "Be respectful — harassment of other teams or organizers gets you disqualified.",
+  "Be on campus before 10:00 AM. No late entries allowed.",
+  "CTF duration is of 6 hours which is including the opening and closing ceremony",
+  "Make sure to bring your college ID cards, identity verification is mandatory for all participants.",
+  "Bring your own laptop and charger. Food and refreshments will be provided.",
+  "Do not attack other teams or the CTF infrastructure. Only attack the challenges provided.",
+  "Do not share flags outside your team, in public channels, or on write-ups until the event ends.",
+  "Be respectful - any kind of harassment to other teams or organizers will get you disqualified.",
   "Organizer decisions on scoring disputes are final.",
 ];
 
