@@ -3,7 +3,7 @@
 // specified by the organizer, it's just a reasonable draft to react to.
 const DRAFT_RULES = [
   "Be on campus before 10:00 AM. No late entries allowed.",
-  "CTF duration is of 6 hours which is including the opening and closing ceremony",
+  "CTF duration is of 6 hours which is excluding the opening and closing ceremony",
   "Make sure to bring your college ID cards, identity verification is mandatory for all participants.",
   "Bring your own laptop and charger. Food and refreshments will be provided.",
   "Do not attack other teams or the CTF infrastructure. Only attack the challenges provided.",

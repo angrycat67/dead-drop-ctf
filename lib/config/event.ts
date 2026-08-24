@@ -24,7 +24,7 @@ export const EVENT_CONFIG = {
     /** Set to true if timing is not yet finalized */
     isTBA: false,
     /** Display string for runtime/schedule */
-    displayText: "10:00AM - 04:00PM", // e.g. "09:00 - 20:00" or "TBA"
+    displayText: "10:00AM - 05:00PM", // e.g. "09:00 - 20:00" or "TBA"
     /** Duration blurb */
     durationText: "6 hours",
   },
