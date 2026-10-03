@@ -388,7 +388,7 @@ export function RegisterWizard() {
                   PAYMENT VERIFICATION
                 </h2>
                 <p className="mt-1 font-[var(--font-data)] text-xs text-static-grey/60">
-                  # ₹300 per team. Scan QR code, then attach payment screenshot.
+                  # ₹350 per team. Scan QR code, then attach payment screenshot.
                 </p>
               </div>
 
@@ -404,12 +404,12 @@ export function RegisterWizard() {
                       priority
                     />
                   </div>
-                  <div className="space-y-0.5">
+                  <div className="space-y-1">
                     <p className="font-[var(--font-data)] text-xs text-signal-green">
                       UPI ID: abhayemmanuel05@oksbi
                     </p>
-                    <p className="font-[var(--font-data)] text-xs text-static-grey/60">
-                      Amount: ₹300.00
+                    <p className="font-[var(--font-data)] text-xs text-signal-white font-semibold">
+                      Amount: ₹350.00
                     </p>
                   </div>
                 </div>

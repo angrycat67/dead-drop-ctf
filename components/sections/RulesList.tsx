@@ -5,7 +5,7 @@ const DRAFT_RULES = [
   "Be on campus before 10:00 AM. No late entries allowed.",
   "CTF duration is of 6 hours which is excluding the opening and closing ceremony",
   "Make sure to bring your college ID cards, identity verification is mandatory for all participants.",
-  "Bring your own laptop and charger. Food and refreshments will be provided.",
+  "Bring your own laptop and charger.",
   "Do not attack other teams or the CTF infrastructure. Only attack the challenges provided.",
   "Do not share flags outside your team, in public channels, or on write-ups until the event ends.",
   "Be respectful - any kind of harassment to other teams or organizers will get you disqualified.",

@@ -208,8 +208,8 @@
 - [x] "Add member" / "Remove member" controls
 
 ### 3.4 Step 3 — Payment
-- [ ] Display QR code image for ₹300 UPI payment
-- [x] Clear instruction: ₹300 flat per team regardless of size
+- [x] Display QR code image for ₹350 UPI payment
+- [x] Clear instruction: ₹350 flat per team regardless of size
 - [ ] Upload payment screenshot:
   - [x] Client-side compression (cap ~800px, WebP/JPEG)
   - [x] File type and size validation
@@ -544,7 +544,7 @@
 ## Open Questions (Resolve Before Ship)
 
 - [ ] Exact event start/end time on Nov 2 (schedule section + countdown precision)
-- [ ] Registration fee: confirmed flat ₹300 per team, or per-head?
+- [x] Registration fee: confirmed flat ₹350 per team
 - [ ] Sponsorship tiers/perks (what sponsors actually get — needed for `/sponsor` copy)
 - [ ] Whether difficulty is tiered within each domain (Beginner/Advanced) or flat
 - [ ] Registration deadline / cutoff date
