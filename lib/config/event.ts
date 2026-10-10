@@ -13,20 +13,20 @@ export const EVENT_CONFIG = {
   // ─── DATE & TIME CONFIGURATION ─────────────────────────────────────────
   date: {
     /** Set to true if the date is not yet finalized */
-    isTBA: true,
+    isTBA: false,
     /** Display text shown in UI when finalized (or "TBA") */
-    displayText: "TBA", // e.g. "02 NOV 2026 (SAT)" or "TBA"
+    displayText: "19 November 2026", // e.g. "02 NOV 2026 (SAT)" or "TBA"
     /** Target ISO string for the Countdown Timer. Set to null if TBA. */
-    isoDate: null as string | null, // e.g. "2026-11-02T09:00:00+05:30" or null
+    isoDate: "2026-11-19T11:00:00+05:30" as string | null, // e.g. "2026-11-02T09:00:00+05:30" or null
   },
 
   runtime: {
     /** Set to true if timing is not yet finalized */
     isTBA: false,
     /** Display string for runtime/schedule */
-    displayText: "10:00AM - 05:00PM", // e.g. "09:00 - 20:00" or "TBA"
+    displayText: "11:00AM - 06:00PM", // e.g. "09:00 - 20:00" or "TBA"
     /** Duration blurb */
-    durationText: "6 hours",
+    durationText: "5 hours",
   },
 
   // ─── VENUE & PARTICIPATION DETAILS ─────────────────────────────────────
