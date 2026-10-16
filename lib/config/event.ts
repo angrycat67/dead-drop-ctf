@@ -39,7 +39,7 @@ export const EVENT_CONFIG = {
 
   format: "jeopardy_style",
   teamSize: "2-3 players",
-  registration_fee: "₹350 per team",
+  registration_fee: "₹300 per team",
   access: "students from any university",
   status: "registration_open_",
 
@@ -48,12 +48,12 @@ export const EVENT_CONFIG = {
     /** Set to true if the prize pool is to be announced */
     isTBA: false,
     /** Overall prize pool text (e.g. "₹16,000+" or "TBA") */
-    totalPool: "₹10,000+",
+    totalPool: "₹6,000",
     /** Individual prize breakdown */
     list: [
-      { place: "1st", amount: "₹5,000", color: "text-signal-white" },
-      { place: "2nd", amount: "₹3,000", color: "text-signal-white" },
-      { place: "3rd", amount: "₹2,000", color: "text-signal-white" },
+      { place: "1st", amount: "₹3,000", color: "text-signal-white" },
+      { place: "2nd", amount: "₹2,000", color: "text-signal-white" },
+      { place: "3rd", amount: "₹1,000", color: "text-signal-white" },
     ] as PrizeItem[],
   },
 };

@@ -53,11 +53,11 @@ export default function NotFound() {
                 ./home
               </Link>
               <Link
-                href="/status"
+                href="/contact"
                 className="flex items-center justify-center gap-2 border border-static-grey/30 bg-[#111] px-4 py-2.5 text-xs text-static-grey transition-colors hover:border-signal-green hover:text-signal-green font-mono"
               >
                 <Activity size={14} />
-                ./status
+                ./contact
               </Link>
               <Link
                 href="/register"

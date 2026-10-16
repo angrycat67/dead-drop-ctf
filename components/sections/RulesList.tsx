@@ -2,7 +2,7 @@
 // event policy. Review and edit before this goes live; nothing here was
 // specified by the organizer, it's just a reasonable draft to react to.
 const DRAFT_RULES = [
-  "Be on campus before 10:30 AM. No late entries allowed.",
+  "Be on campus before 11:00 AM. No late entries allowed.",
   "CTF duration is of 5 hours which is excluding the opening and closing ceremony",
   "Make sure to bring your college ID cards, identity verification is mandatory for all participants.",
   "Bring your own laptop and charger.",

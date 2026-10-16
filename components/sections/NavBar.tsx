@@ -6,7 +6,7 @@ const NAV_LINKS = [
   { href: "/", label: "./home" },
   { href: "/#about", label: "./about" },
   { href: "/#schedule", label: "./details" },
-  { href: "/status", label: "./status" },
+  { href: "/contact", label: "./contact" },
   { href: "/register", label: "./register" },
 ];
 

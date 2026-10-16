@@ -5,8 +5,8 @@ import { Mail, MapPin } from "lucide-react";
 const NAV_ITEMS = [
   { href: "/", label: "home" },
   { href: "/#about", label: "about" },
+  { href: "/contact", label: "contact" },
   { href: "/register", label: "register" },
-  { href: "/status", label: "check_status" },
 ];
 
 /* Inline Instagram SVG since lucide-react doesn't include brand icons */
@@ -91,11 +91,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:abhayemmanuel05@gmail.com"
+                  href="mailto:abhayr.24.becs@acharya.ac.in"
                   className="flex items-center gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white"
                 >
                   <Mail size={16} className="text-alert-red" />
-                  abhayemmanuel05@gmail.com
+                  abhayr.24.becs@acharya.ac.in
                 </a>
               </li>
               <li>
@@ -121,7 +121,7 @@ export function Footer() {
             © 2026 Dead Drop CTF · The Big O, Acharya Institute of Technology
           </p>
           <a
-            href="mailto:abhayemmanuel05@gmail.com" target="_blank"
+            href="mailto:abhayr.24.becs@acharya.ac.in" target="_blank"
             className="font-[var(--font-data)] text-xs text-corruption-violet/90 border-b border-dotted transition-colors hover:text-corruption-violet"
           >
             Sponsor DeadDrop CTF

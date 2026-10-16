@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { CountdownTimer } from "@/components/ui/CountdownTimer";
-import { MapPin, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { EVENT_CONFIG } from "@/lib/config/event";
 import { MobileAsciiBanner } from "@/components/ui/MobileAsciiBanner";
 import { DesktopAsciiBanner } from "@/components/ui/DesktopAsciiBanner";
@@ -44,21 +45,20 @@ export function Hero() {
         <CountdownTimer targetDate={EVENT_CONFIG.date.isoDate} />
       </div>
 
-      {/* Action CTAs */}
       <div className="flex flex-wrap items-center justify-center gap-4 pt-2 font-[var(--font-display)]">
-        <a
+        <Link
           href="/register"
           className="inline-flex items-center gap-2 border border-corruption-violet bg-corruption-violet px-6 py-3 text-sm font-bold text-void hover:bg-transparent hover:text-corruption-violet transition-colors"
         >
           <span>./register</span>
           <ArrowRight size={16} />
-        </a>
-        <a
-          href="/status"
-          className="border border-static-grey/40 bg-[#0a0a0a] px-6 py-3 text-sm font-semibold text-static-grey hover:border-signal-green hover:text-signal-green transition-colors"
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 border border-static-grey/40 bg-static-grey/5 px-6 py-3 text-sm font-bold text-signal-white hover:border-signal-green hover:bg-signal-green/10 hover:text-signal-green transition-colors"
         >
-          ./status
-        </a>
+          <span>./contact</span>
+        </Link>
       </div>
     </section>
   );
