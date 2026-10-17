@@ -55,7 +55,7 @@ export function Hero() {
         </Link>
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 border border-static-grey/40 bg-static-grey/5 px-6 py-3 text-sm font-bold text-signal-white hover:border-signal-green hover:bg-signal-green/10 hover:text-signal-green transition-colors"
+          className="inline-flex items-center gap-2 border border-static-grey/40 bg-static-grey/5 px-6 py-3 text-sm font-bold text-signal-white hover:bg-transparent hover:text-signal-white transition-colors"
         >
           <span>./contact</span>
         </Link>
