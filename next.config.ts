@@ -23,6 +23,7 @@ const securityHeaders = [
     // X-Content-Type-Options (above) stops MIME sniffing.
     value: [
       "default-src 'self'",
+      "frame-src 'self' https://www.google.com https://maps.google.com",
       "img-src 'self' data: https://*.public.blob.vercel-storage.com",
       "style-src 'self' 'unsafe-inline'",
       // 'unsafe-inline' required: Next.js hydration + Turbopack module loader

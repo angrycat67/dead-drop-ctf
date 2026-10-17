@@ -48,7 +48,7 @@ export const EVENT_CONFIG = {
     /** Set to true if the prize pool is to be announced */
     isTBA: false,
     /** Overall prize pool text (e.g. "₹16,000+" or "TBA") */
-    totalPool: "₹6,000",
+    totalPool: "₹6,000+",
     /** Individual prize breakdown */
     list: [
       { place: "1st", amount: "₹3,000", color: "text-signal-white" },
