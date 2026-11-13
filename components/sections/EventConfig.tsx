@@ -1,12 +1,22 @@
+"use client";
+
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { EVENT_CONFIG } from "@/lib/config/event";
+import { useRegistrationStatus } from "@/lib/hooks/useRegistrationStatus";
 
 export function EventConfig() {
+  const { isClosed } = useRegistrationStatus();
+
   const rows = [
     { label: "format", value: EVENT_CONFIG.format },
     {
       label: "date",
       value: EVENT_CONFIG.date.isTBA ? "TBA" : EVENT_CONFIG.date.displayText,
+    },
+    {
+      label: "reg_deadline",
+      value: EVENT_CONFIG.registration.deadlineText,
+      color: isClosed ? "text-red-500 font-semibold" : undefined,
     },
     {
       label: "runtime",
@@ -22,8 +32,10 @@ export function EventConfig() {
     { label: "access", value: EVENT_CONFIG.access },
     {
       label: "status",
-      value: EVENT_CONFIG.status,
-      color: "text-corruption-violet/80 font-semibold",
+      value: isClosed ? "registration_closed_" : EVENT_CONFIG.status,
+      color: isClosed
+        ? "text-red-500 font-semibold"
+        : "text-corruption-violet/80 font-semibold",
     },
   ];
 

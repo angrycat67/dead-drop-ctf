@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
+import { useRegistrationStatus } from "@/lib/hooks/useRegistrationStatus";
 
-const NAV_ITEMS = [
+const ALL_NAV_ITEMS = [
   { href: "/", label: "home" },
   { href: "/#about", label: "about" },
   { href: "/contact", label: "contact" },
@@ -32,6 +35,12 @@ function InstagramIcon({ size = 16, className }: { size?: number; className?: st
 }
 
 export function Footer() {
+  const { isClosed } = useRegistrationStatus();
+
+  const navItems = ALL_NAV_ITEMS.filter(
+    (item) => !isClosed || item.href !== "/register"
+  );
+
   return (
     <footer className="border-t border-static-grey/10 bg-[#111111]">
       {/* Main footer content */}
@@ -63,7 +72,7 @@ export function Footer() {
               Navigate
             </h3>
             <ul className="flex flex-col gap-2">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -100,13 +109,13 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/thebigo_ait/"
+                  href="https://www.instagram.com/thebigo.club/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white"
                 >
                   <InstagramIcon size={16} className="text-alert-red" />
-                  instagram
+                  thebigo.club
                 </a>
               </li>
             </ul>
@@ -114,19 +123,9 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-static-grey/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 sm:flex-row">
-          <p className="font-[var(--font-data)] text-xs text-static-grey/60">
-            © 2026 Dead Drop CTF · The Big O, Acharya Institute of Technology
-          </p>
-          <a
-            href="mailto:abhayr.24.becs@acharya.ac.in" target="_blank"
-            className="font-[var(--font-data)] text-xs text-corruption-violet/90 border-b border-dotted transition-colors hover:text-corruption-violet"
-          >
-            Sponsor DeadDrop CTF
-          </a>
-        </div>
+      {/* Sub-footer — copyright */}
+      <div className="border-t border-static-grey/10 py-4 text-center font-[var(--font-data)] text-xs text-static-grey">
+        &copy; {new Date().getFullYear()} The Big O &middot; Acharya Institute of Technology. All rights reserved.
       </div>
     </footer>
   );

@@ -16,8 +16,18 @@ export const EVENT_CONFIG = {
     isTBA: false,
     /** Display text shown in UI when finalized (or "TBA") */
     displayText: "19 November 2026", // e.g. "02 NOV 2026 (SAT)" or "TBA"
-    /** Target ISO string for the Countdown Timer. Set to null if TBA. */
-    isoDate: "2026-11-19T11:00:00+05:30" as string | null, // e.g. "2026-11-02T09:00:00+05:30" or null
+    /** Target ISO string for the Countdown Timer (registration deadline: 18 Nov 00:00 IST). */
+    isoDate: "2026-11-18T00:00:00+05:30" as string | null,
+    /** Event start time */
+    eventStartIso: "2026-11-19T11:00:00+05:30" as string | null,
+  },
+
+  // ─── REGISTRATION CONFIGURATION ─────────────────────────────────────────
+  registration: {
+    /** Last day for registration display text */
+    deadlineText: "18 November 2026, 00:00 IST",
+    /** Target ISO string for registration cutoff */
+    deadlineIso: "2026-11-18T00:00:00+05:30",
   },
 
   runtime: {
@@ -57,3 +67,14 @@ export const EVENT_CONFIG = {
     ] as PrizeItem[],
   },
 };
+
+/**
+ * Helper to determine whether the registration deadline has passed.
+ */
+export function isRegistrationClosed(): boolean {
+  const deadline = EVENT_CONFIG.registration.deadlineIso || EVENT_CONFIG.date.isoDate;
+  if (!deadline) return false;
+  const deadlineTime = new Date(deadline).getTime();
+  if (isNaN(deadlineTime)) return false;
+  return Date.now() >= deadlineTime;
+}

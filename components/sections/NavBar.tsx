@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { MobileNav } from "@/components/sections/MobileNav";
+import { useRegistrationStatus } from "@/lib/hooks/useRegistrationStatus";
 
-const NAV_LINKS = [
+const ALL_NAV_LINKS = [
   { href: "/", label: "./home" },
   { href: "/#about", label: "./about" },
   { href: "/#schedule", label: "./details" },
@@ -11,6 +14,12 @@ const NAV_LINKS = [
 ];
 
 export function NavBar() {
+  const { isClosed } = useRegistrationStatus();
+
+  const links = ALL_NAV_LINKS.filter(
+    (link) => !isClosed || link.href !== "/register"
+  );
+
   return (
     <header className="sticky top-0 z-40 border-b border-static-grey/20 bg-[#1a1a1a]">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
@@ -30,7 +39,7 @@ export function NavBar() {
 
         {/* Desktop nav links */}
         <nav className="hidden items-center gap-6 font-[var(--font-display)] text-sm md:flex">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}

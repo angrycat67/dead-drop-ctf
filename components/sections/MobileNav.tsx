@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { useRegistrationStatus } from "@/lib/hooks/useRegistrationStatus";
 
-const NAV_LINKS = [
+const ALL_NAV_LINKS = [
   { href: "/", label: "./home" },
   { href: "/#about", label: "./about" },
   { href: "/#schedule", label: "./details" },
@@ -14,6 +15,11 @@ const NAV_LINKS = [
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const { isClosed } = useRegistrationStatus();
+
+  const links = ALL_NAV_LINKS.filter(
+    (link) => !isClosed || link.href !== "/register"
+  );
 
   return (
     <div className="md:hidden">
@@ -30,7 +36,7 @@ export function MobileNav() {
       {open && (
         <div className="absolute inset-x-0 top-full border-b border-static-grey/20 bg-[#1a1a1a] px-4 py-4">
           <nav className="flex flex-col gap-4 font-[var(--font-display)] text-sm">
-            {NAV_LINKS.map((link) => (
+            {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

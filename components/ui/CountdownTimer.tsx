@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 interface CountdownTimerProps {
   /** ISO date string or null if TBA */
   targetDate?: string | null;
+  /** Optional callback fired when countdown reaches zero */
+  onExpire?: () => void;
 }
 
 interface TimeLeft {
@@ -14,18 +16,24 @@ interface TimeLeft {
   seconds: number;
 }
 
-function getTimeLeft(targetDate: string): TimeLeft {
+function getTimeLeft(targetDate: string): { timeLeft: TimeLeft; isExpired: boolean } {
   const targetTime = new Date(targetDate).getTime();
   if (isNaN(targetTime)) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    return { timeLeft: { days: 0, hours: 0, minutes: 0, seconds: 0 }, isExpired: false };
   }
-  const diff = Math.max(0, targetTime - Date.now());
+  const diff = targetTime - Date.now();
+  if (diff <= 0) {
+    return { timeLeft: { days: 0, hours: 0, minutes: 0, seconds: 0 }, isExpired: true };
+  }
   const seconds = Math.floor(diff / 1000);
   return {
-    days: Math.floor(seconds / 86400),
-    hours: Math.floor((seconds % 86400) / 3600),
-    minutes: Math.floor((seconds % 3600) / 60),
-    seconds: seconds % 60,
+    timeLeft: {
+      days: Math.floor(seconds / 86400),
+      hours: Math.floor((seconds % 86400) / 3600),
+      minutes: Math.floor((seconds % 3600) / 60),
+      seconds: seconds % 60,
+    },
+    isExpired: false,
   };
 }
 
@@ -42,19 +50,27 @@ const UNITS: Array<{ key: keyof TimeLeft; label: string }> = [
  * effect, since they need to stay instantly readable every tick.
  * Responsive: 1x4 desktop, 2x2 mobile (design doc §5).
  */
-export function CountdownTimer({ targetDate }: CountdownTimerProps) {
+export function CountdownTimer({ targetDate, onExpire }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
+  const [isExpired, setIsExpired] = useState<boolean>(false);
 
   useEffect(() => {
     if (!targetDate) return;
-    const tick = () => setTimeLeft(getTimeLeft(targetDate));
+    const tick = () => {
+      const res = getTimeLeft(targetDate);
+      setTimeLeft(res.timeLeft);
+      setIsExpired(res.isExpired);
+      if (res.isExpired && onExpire) {
+        onExpire();
+      }
+    };
     const initial = setTimeout(tick, 0);
     const interval = setInterval(tick, 1000);
     return () => {
       clearTimeout(initial);
       clearInterval(interval);
     };
-  }, [targetDate]);
+  }, [targetDate, onExpire]);
 
   // Render nothing time-dependent on the server — avoids a hydration
   // mismatch between server render time and client render time.
@@ -67,6 +83,19 @@ export function CountdownTimer({ targetDate }: CountdownTimerProps) {
             <div className="mt-1 font-[var(--font-data)] text-[10px] sm:text-xs text-static-grey">{u.label}</div>
           </div>
         ))}
+      </div>
+    );
+  }
+
+  if (isExpired) {
+    return (
+      <div className="py-6 sm:py-8 flex flex-col items-center justify-center text-center">
+        <div className="font-[var(--font-display)] text-2xl sm:text-4xl font-extrabold uppercase tracking-wider text-red-500 animate-pulse drop-shadow-[0_0_12px_rgba(239,68,68,0.3)]">
+          Registration closed
+        </div>
+        <p className="mt-2 font-[var(--font-data)] text-xs text-red-400/80 font-mono">
+          # REGISTRATION PERIOD HAS ENDED
+        </p>
       </div>
     );
   }

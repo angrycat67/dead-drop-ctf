@@ -1,10 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { NavBar } from "@/components/sections/NavBar";
 import { Footer } from "@/components/sections/Footer";
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { AlertOctagon, Home, Activity, UserPlus } from "lucide-react";
+import { useRegistrationStatus } from "@/lib/hooks/useRegistrationStatus";
 
 export default function NotFound() {
+  const { isClosed } = useRegistrationStatus();
+
   return (
     <div className="flex min-h-screen flex-col bg-[#050505] text-signal-white">
       <NavBar />
@@ -44,7 +49,7 @@ export default function NotFound() {
             </div>
 
             {/* Navigation Actions */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div className={`grid grid-cols-1 ${isClosed ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-3 pt-2`}>
               <Link
                 href="/"
                 className="flex items-center justify-center gap-2 border border-corruption-violet bg-corruption-violet/10 px-4 py-2.5 text-xs text-corruption-violet transition-colors hover:bg-corruption-violet hover:text-void font-semibold"
@@ -59,13 +64,15 @@ export default function NotFound() {
                 <Activity size={14} />
                 ./contact
               </Link>
-              <Link
-                href="/register"
-                className="flex items-center justify-center gap-2 border border-static-grey/30 bg-[#111] px-4 py-2.5 text-xs text-static-grey transition-colors hover:border-signal-green hover:text-signal-green font-mono"
-              >
-                <UserPlus size={14} />
-                ./register
-              </Link>
+              {!isClosed && (
+                <Link
+                  href="/register"
+                  className="flex items-center justify-center gap-2 border border-static-grey/30 bg-[#111] px-4 py-2.5 text-xs text-static-grey transition-colors hover:border-signal-green hover:text-signal-green font-mono"
+                >
+                  <UserPlus size={14} />
+                  ./register
+                </Link>
+              )}
             </div>
           </div>
         </TerminalWindow>
