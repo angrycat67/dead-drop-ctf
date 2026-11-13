@@ -56,8 +56,8 @@ export function Hero() {
           <span className={`flex items-center gap-1.5 ${isClosed ? "text-red-500" : "text-signal-green"}`}>
             <span>$ {isClosed ? "status --registration" : "countdown --target=registration"}</span>
           </span>
-          <span className={`text-[10px] ${isClosed ? "text-red-500 font-bold" : "text-corruption-violet"}`}>
-            {isClosed ? "[STATUS: CLOSED]" : "[LIVE_TIMER]"}
+          <span className={`text-[10px] ${isClosed ? "text-red-500 font-bold" : "text-red-500 font-bold animate-pulse"}`}>
+            {isClosed ? "[STATUS: CLOSED]" : "[CLOSING_SOON]"}
           </span>
         </div>
 
@@ -66,12 +66,12 @@ export function Hero() {
             <div className="font-[var(--font-display)] text-2xl sm:text-4xl font-extrabold uppercase tracking-wider text-red-500 animate-pulse drop-shadow-[0_0_12px_rgba(239,68,68,0.35)]">
               Registration closed
             </div>
-            <p className="mt-2 font-[var(--font-data)] text-xs text-red-400/80 font-mono">
-              # DEADLINE REACHED (18 NOV 2026, 00:00 IST)
+            <p className="mt-2 font-[var(--font-data)] text-xs text-red-400/80 font-mono uppercase">
+              # DEADLINE REACHED ({EVENT_CONFIG.registration?.deadlineText ?? "19 NOV 2026, 00:00 IST"})
             </p>
           </div>
         ) : (
-          <CountdownTimer targetDate={EVENT_CONFIG.registration.deadlineIso} />
+          <CountdownTimer targetDate={EVENT_CONFIG.registration?.deadlineIso ?? EVENT_CONFIG.date?.isoDate} />
         )}
       </div>
 

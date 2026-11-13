@@ -11,7 +11,7 @@ export function useRegistrationStatus() {
     setIsMounted(true);
     setIsClosed(isRegistrationClosed());
 
-    const targetIso = EVENT_CONFIG.registration.deadlineIso || EVENT_CONFIG.date.isoDate;
+    const targetIso = EVENT_CONFIG.registration?.deadlineIso || EVENT_CONFIG.date?.isoDate;
     if (!targetIso) return;
 
     const targetTime = new Date(targetIso).getTime();

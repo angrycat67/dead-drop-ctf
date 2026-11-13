@@ -15,8 +15,8 @@ export function EventConfig() {
     },
     {
       label: "reg_deadline",
-      value: EVENT_CONFIG.registration.deadlineText,
-      color: isClosed ? "text-red-500 font-semibold" : undefined,
+      value: EVENT_CONFIG.registration?.deadlineText ?? "19 November 2026, 00:00 IST",
+      color: "text-red-500 font-semibold",
     },
     {
       label: "runtime",
