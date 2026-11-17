@@ -109,13 +109,13 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/thebigo.club/"
+                  href="https://www.instagram.com/thebigo_ait/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 font-[var(--font-data)] text-sm text-static-grey transition-colors hover:text-signal-white"
                 >
                   <InstagramIcon size={16} className="text-alert-red" />
-                  thebigo.club
+                  thebigo_ait
                 </a>
               </li>
             </ul>
