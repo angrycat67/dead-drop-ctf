@@ -20,7 +20,7 @@ export function RegisterContent() {
             {/* Offline Alert Badge */}
             <div className="inline-flex items-center gap-2 border border-red-500/40 bg-red-500/10 px-4 py-1.5 text-xs text-red-500 font-bold uppercase tracking-widest font-mono">
               <AlertOctagon size={14} className="text-red-500" />
-              <span>REGISTRATION_OFFLINE // DEADLINE_REACHED</span>
+              <span>REGISTRATION_OFFLINE // CLOSED</span>
             </div>
 
             {/* Main Headline */}
@@ -29,11 +29,7 @@ export function RegisterContent() {
                 Registration Closed
               </h1>
               <p className="mt-3 font-[var(--font-data)] text-xs sm:text-sm text-static-grey/80 max-w-md mx-auto leading-relaxed">
-                The registration deadline was{" "}
-                <span className="text-signal-white font-semibold">
-                  {EVENT_CONFIG.registration?.deadlineText ?? "19 November 2026, 00:00 IST"}
-                </span>
-                . The registration portal is now closed and no further team entries can be accepted.
+                Registration is now closed and no further team entries can be accepted.
               </p>
             </div>
 
@@ -48,10 +44,8 @@ export function RegisterContent() {
                 <span className="text-red-500 font-bold">CLOSED</span>
               </div>
               <div className="flex justify-between border-b border-static-grey/10 pb-2">
-                <span className="text-static-grey">DEADLINE</span>
-                <span className="text-signal-white">
-                  {EVENT_CONFIG.registration?.deadlineText ?? "19 November 2026, 00:00 IST"}
-                </span>
+                <span className="text-static-grey">TEAMS_REGISTERED</span>
+                <span className="text-signal-green font-bold">{EVENT_CONFIG.registeredTeams}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-static-grey">EVENT DATE</span>
@@ -92,10 +86,6 @@ export function RegisterContent() {
             <p className="mt-2 font-[var(--font-data)] text-xs text-static-grey/70">
               # Registration is handled via Google Forms. Payment is collected separately by the college.
             </p>
-            <div className="mt-3 inline-flex items-center gap-2 border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-mono text-red-400 font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
-              <span>REGISTRATIONS CLOSING: {EVENT_CONFIG.registration?.deadlineText ?? "19 November 2026, 00:00 IST"}</span>
-            </div>
           </div>
 
           {/* Quick Info Grid */}
@@ -179,4 +169,3 @@ export function RegisterContent() {
     </div>
   );
 }
-

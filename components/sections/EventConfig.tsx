@@ -14,11 +14,6 @@ export function EventConfig() {
       value: EVENT_CONFIG.date.isTBA ? "TBA" : EVENT_CONFIG.date.displayText,
     },
     {
-      label: "reg_deadline",
-      value: EVENT_CONFIG.registration?.deadlineText ?? "19 November 2026, 00:00 IST",
-      color: "text-red-500 font-semibold",
-    },
-    {
       label: "runtime",
       value: EVENT_CONFIG.runtime.isTBA ? "TBA" : EVENT_CONFIG.runtime.displayText,
     },
@@ -28,6 +23,7 @@ export function EventConfig() {
     },
     { label: "venue", value: EVENT_CONFIG.venue.fullLocation },
     { label: "team_size", value: EVENT_CONFIG.teamSize },
+    { label: "teams_registered", value: EVENT_CONFIG.registeredTeams },
     { label: "registration_fee", value: EVENT_CONFIG.registration_fee },
     { label: "access", value: EVENT_CONFIG.access },
     {

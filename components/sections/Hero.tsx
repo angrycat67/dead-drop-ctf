@@ -44,35 +44,18 @@ export function Hero() {
         ACHARYA INSTITUTES // TECH HABBA '26 // THE BIG O
       </div>
 
-      {/* Countdown Window Box */}
+      {/* Event Start Countdown */}
       <div
-        className={`w-full max-w-md lg:max-w-2xl md:max-w-xl border ${
-          isClosed
-            ? "border-red-500/50 shadow-[0_0_24px_rgba(239,68,68,0.15)]"
-            : "border-static-grey/30"
-        } bg-[#0a0a0a] p-5 mx-auto transition-colors`}
+        className="w-full max-w-md lg:max-w-2xl md:max-w-xl border border-red-500/50 shadow-[0_0_24px_rgba(239,68,68,0.15)] bg-[#0a0a0a] p-5 mx-auto"
       >
         <div className="flex items-center justify-between text-xs text-static-grey/70 border-b border-static-grey/20 pb-3 mb-4 font-mono">
-          <span className={`flex items-center gap-1.5 ${isClosed ? "text-red-500" : "text-signal-green"}`}>
-            <span>$ {isClosed ? "status --registration" : "countdown --target=registration"}</span>
+          <span className="flex items-center gap-1.5 text-red-500">
+            <span>$ countdown --target=event-start</span>
           </span>
-          <span className={`text-[10px] ${isClosed ? "text-red-500 font-bold" : "text-red-500 font-bold animate-pulse"}`}>
-            {isClosed ? "[STATUS: CLOSED]" : "[CLOSING_SOON]"}
-          </span>
+          <span className="text-[10px] text-red-500 font-bold animate-pulse">[REG_CLOSED]</span>
         </div>
 
-        {isClosed ? (
-          <div className="py-6 sm:py-8 flex flex-col items-center justify-center text-center">
-            <div className="font-[var(--font-display)] text-2xl sm:text-4xl font-extrabold uppercase tracking-wider text-red-500 animate-pulse drop-shadow-[0_0_12px_rgba(239,68,68,0.35)]">
-              Registration closed
-            </div>
-            <p className="mt-2 font-[var(--font-data)] text-xs text-red-400/80 font-mono uppercase">
-              # DEADLINE REACHED ({EVENT_CONFIG.registration?.deadlineText ?? "19 NOV 2026, 00:00 IST"})
-            </p>
-          </div>
-        ) : (
-          <CountdownTimer targetDate={EVENT_CONFIG.registration?.deadlineIso ?? EVENT_CONFIG.date?.isoDate} />
-        )}
+        <CountdownTimer targetDate={EVENT_CONFIG.date.eventStartIso} />
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 pt-2 font-[var(--font-display)]">

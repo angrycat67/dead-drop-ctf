@@ -91,10 +91,10 @@ export function CountdownTimer({ targetDate, onExpire }: CountdownTimerProps) {
     return (
       <div className="py-6 sm:py-8 flex flex-col items-center justify-center text-center">
         <div className="font-[var(--font-display)] text-2xl sm:text-4xl font-extrabold uppercase tracking-wider text-red-500 animate-pulse drop-shadow-[0_0_12px_rgba(239,68,68,0.3)]">
-          Registration closed
+          Event started
         </div>
         <p className="mt-2 font-[var(--font-data)] text-xs text-red-400/80 font-mono">
-          # REGISTRATION PERIOD HAS ENDED
+          # EVENT START TIME REACHED
         </p>
       </div>
     );
