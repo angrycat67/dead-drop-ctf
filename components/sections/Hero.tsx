@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CountdownTimer } from "@/components/ui/CountdownTimer";
 import { ArrowRight } from "lucide-react";
-import { EVENT_CONFIG } from "@/lib/config/event";
 import { MobileAsciiBanner } from "@/components/ui/MobileAsciiBanner";
 import { DesktopAsciiBanner } from "@/components/ui/DesktopAsciiBanner";
 import { useRegistrationStatus } from "@/lib/hooks/useRegistrationStatus";
@@ -44,18 +42,24 @@ export function Hero() {
         ACHARYA INSTITUTES // TECH HABBA '26 // THE BIG O
       </div>
 
-      {/* Event Start Countdown */}
+      {/* Registration Status */}
       <div
         className="w-full max-w-md lg:max-w-2xl md:max-w-xl border border-red-500/50 shadow-[0_0_24px_rgba(239,68,68,0.15)] bg-[#0a0a0a] p-5 mx-auto"
       >
         <div className="flex items-center justify-between text-xs text-static-grey/70 border-b border-static-grey/20 pb-3 mb-4 font-mono">
           <span className="flex items-center gap-1.5 text-red-500">
-            <span>$ countdown --target=event-start</span>
+            <span>$ registration --status</span>
           </span>
           <span className="text-[10px] text-red-500 font-bold animate-pulse">[REG_CLOSED]</span>
         </div>
-
-        <CountdownTimer targetDate={EVENT_CONFIG.date.eventStartIso} />
+        <div className="py-4 text-center">
+          <div className="font-[var(--font-display)] text-2xl sm:text-4xl font-extrabold uppercase tracking-wider text-red-500">
+            Registration Closed
+          </div>
+          <p className="mt-2 font-[var(--font-data)] text-xs text-red-400/80 font-mono">
+            30+ TEAMS REGISTERED
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 pt-2 font-[var(--font-display)]">
